@@ -1,0 +1,477 @@
+{
+  "pair": "Pen_sep",
+  "patch": "Pen_d4_mid",
+  "qubits": [
+    9,
+    11
+  ],
+  "total_configs": 74306,
+  "configs_by_weight": [
+    1,
+    385,
+    73920
+  ],
+  "nonzero_configs": 18,
+  "positive_configs": 9,
+  "negative_configs": 9,
+  "exact_zero_every_config": false,
+  "sum_positive_pp": 0.0006179043978315675,
+  "sum_negative_pp": -0.0006179043978315675,
+  "net_dG_true_pp": 0.0,
+  "by_zone": {
+    "shared_boundary_qubit": {
+      "total": 9,
+      "pos": 9,
+      "neg": 0,
+      "net_pp": 0.0006179043978315675
+    },
+    "split_A_B": {
+      "total": 9,
+      "pos": 0,
+      "neg": 9,
+      "net_pp": -0.0006179043978315675
+    }
+  },
+  "positive_examples": [
+    {
+      "cid": 6110,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 0.0,
+      "gA": -1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 0,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 0,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 6111,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 1.0,
+      "gA": 0.0,
+      "gB": 1.0,
+      "g0": 1.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 0,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 1,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 6112,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 1.0,
+      "gA": 0.0,
+      "gB": 1.0,
+      "g0": 1.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 0,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 2,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 6478,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 1.0,
+      "gA": 0.0,
+      "gB": 1.0,
+      "g0": 1.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 1,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 0,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 6479,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 0.0,
+      "gA": -1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 1,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 1,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 6480,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 1.0,
+      "gA": 0.0,
+      "gB": 1.0,
+      "g0": 1.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 1,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 2,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 6845,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 1.0,
+      "gA": 0.0,
+      "gB": 1.0,
+      "g0": 1.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 2,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 0,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 6846,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 1.0,
+      "gA": 0.0,
+      "gB": 1.0,
+      "g0": 1.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 2,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 1,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 6847,
+      "k": 2,
+      "zone": "shared_boundary_qubit",
+      "dg_corr_raw": 1.0,
+      "gAB": 0.0,
+      "gA": -1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 3,
+          "round": 2,
+          "zone": "both_R12"
+        },
+        {
+          "pauli": "X",
+          "idx": 17,
+          "round": 2,
+          "zone": "near_A_R2"
+        }
+      ]
+    }
+  ],
+  "negative_examples": [
+    {
+      "cid": 13290,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 0,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 0,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 13291,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 0,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 1,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 13292,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 0,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 2,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 13638,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 1,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 0,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 13639,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 1,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 1,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 13640,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 1,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 2,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 13985,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 2,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 0,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 13986,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 2,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 1,
+          "zone": "near_A_R2"
+        }
+      ]
+    },
+    {
+      "cid": 13987,
+      "k": 2,
+      "zone": "split_A_B",
+      "dg_corr_raw": -1.0,
+      "gAB": 0.0,
+      "gA": 1.0,
+      "gB": 0.0,
+      "g0": 0.0,
+      "faults": [
+        {
+          "pauli": "X",
+          "idx": 7,
+          "round": 2,
+          "zone": "near_B_R2"
+        },
+        {
+          "pauli": "X",
+          "idx": 19,
+          "round": 2,
+          "zone": "near_A_R2"
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "direct_fullscan_checks": 14,
+    "direct_fullscan_mismatches": 0,
+    "max_posterior_difference": 0.0
+  },
+  "elapsed_seconds": 852.32
+}
