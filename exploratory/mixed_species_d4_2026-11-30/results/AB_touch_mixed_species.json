@@ -1,0 +1,80 @@
+{
+  "pair": "AB_touch",
+  "patch": "AB_2scar",
+  "regime": "Lightcone-Touching (2x w5)",
+  "qubits": [
+    5,
+    12
+  ],
+  "n_qubits": 31,
+  "configs_by_weight": [
+    1,
+    460,
+    105570
+  ],
+  "config_stream_sha256": "0258e1b0829f4436be5ed1609c08779c93ae2e34b7b10c0e6dd4d0746b37afb9",
+  "unknown_t0": {
+    "G0_unframed_pp": 0.005757748490030458,
+    "G_XA_pp": 0.010188016078192783,
+    "G_XB_pp": 0.01001208487433074,
+    "G_XX_pp": 0.014754230505703049,
+    "G_XZ_pp": 0.010387937900763285,
+    "same_species_XX": {
+      "net_sum_pp": 0.008684603972462608,
+      "net_XX_pp": 0.008996482015672592,
+      "dG_true_pp": 0.000311878043209984,
+      "R_true": 1.0359116022099448,
+      "by_k_pp": [
+        0.0,
+        0.0,
+        0.014754230505703049
+      ]
+    },
+    "opposite_species_XZ": {
+      "net_XA_pp": 0.004430267588162325,
+      "net_XZ_pp": 0.004630189410732827,
+      "dG_cross_pp": 0.00019992182257050177,
+      "R_cross": 1.0451263537906137,
+      "by_k_pp": [
+        0.0,
+        0.0,
+        0.010387937900763285
+      ]
+    }
+  },
+  "known_t0": {
+    "G0_unframed_pp": 0.005757748490030458,
+    "G_XA_pp": 0.010619847214945069,
+    "G_XB_pp": 0.010491897248499946,
+    "G_XX_pp": 0.015609895906304797,
+    "G_XZ_pp": 0.010619847214945069,
+    "same_species_XX": {
+      "net_sum_pp": 0.009596247483384099,
+      "net_XX_pp": 0.00985214741627434,
+      "dG_true_pp": 0.00025589993289024116,
+      "R_true": 1.0266666666666666,
+      "by_k_pp": [
+        0.0,
+        0.0,
+        0.015609895906304797
+      ]
+    },
+    "opposite_species_XZ": {
+      "net_XA_pp": 0.004862098724914611,
+      "net_XZ_pp": 0.004862098724914611,
+      "dG_cross_pp": 0.0,
+      "R_cross": 1.0,
+      "by_k_pp": [
+        0.0,
+        0.0,
+        0.010619847214945069
+      ]
+    }
+  },
+  "validation": {
+    "direct_fullscan_checks": 168,
+    "direct_fullscan_mismatches": 0,
+    "max_posterior_difference": 1.1102230246251565e-16
+  },
+  "elapsed_seconds": 2012.05
+}

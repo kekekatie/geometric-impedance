@@ -1,0 +1,80 @@
+{
+  "pair": "Pen_touch",
+  "patch": "Pen_d4_mid",
+  "regime": "Lightcone-Touching (0 bridges)",
+  "qubits": [
+    3,
+    9
+  ],
+  "n_qubits": 26,
+  "configs_by_weight": [
+    1,
+    385,
+    73920
+  ],
+  "config_stream_sha256": "f9d591180b0bd85300130d1eb25f1297fab28974ec531d1d53fdc745c9049a57",
+  "unknown_t0": {
+    "G0_unframed_pp": 0.007002916508757765,
+    "G_XA_pp": 0.011791675591952414,
+    "G_XB_pp": 0.010950639050459447,
+    "G_XX_pp": 0.01499276365294095,
+    "G_XZ_pp": 0.011834585619579605,
+    "same_species_XX": {
+      "net_sum_pp": 0.008736481624896332,
+      "net_XX_pp": 0.007989847144183186,
+      "dG_true_pp": -0.0007466344807131459,
+      "R_true": 0.9145383104125735,
+      "by_k_pp": [
+        0.0,
+        0.0,
+        0.01499276365294095
+      ]
+    },
+    "opposite_species_XZ": {
+      "net_XA_pp": 0.004788759083194649,
+      "net_XZ_pp": 0.00483166911082184,
+      "dG_cross_pp": 4.2910027627190636e-05,
+      "R_cross": 1.0089605734767022,
+      "by_k_pp": [
+        0.0,
+        0.0,
+        0.011834585619579605
+      ]
+    }
+  },
+  "known_t0": {
+    "G0_unframed_pp": 0.007002916508757765,
+    "G_XA_pp": 0.011877495647206797,
+    "G_XB_pp": 0.011602871470392767,
+    "G_XX_pp": 0.01537895390158568,
+    "G_XZ_pp": 0.011877495647206797,
+    "same_species_XX": {
+      "net_sum_pp": 0.009474534100084035,
+      "net_XX_pp": 0.008376037392827915,
+      "dG_true_pp": -0.0010984967072561191,
+      "R_true": 0.8840579710144928,
+      "by_k_pp": [
+        0.0,
+        0.0,
+        0.01537895390158568
+      ]
+    },
+    "opposite_species_XZ": {
+      "net_XA_pp": 0.004874579138449032,
+      "net_XZ_pp": 0.004874579138449032,
+      "dG_cross_pp": 0.0,
+      "R_cross": 1.0,
+      "by_k_pp": [
+        0.0,
+        0.0,
+        0.011877495647206797
+      ]
+    }
+  },
+  "validation": {
+    "direct_fullscan_checks": 112,
+    "direct_fullscan_mismatches": 0,
+    "max_posterior_difference": 2.220446049250313e-16
+  },
+  "elapsed_seconds": 1160.15
+}
