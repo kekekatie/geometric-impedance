@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where Memory Lives</title>
+<meta name="description" content="K. T. Niedzwiecki — an independent research programme on memory in geometry: aperiodic tilings, growing worlds, and aperiodic surface codes. Pre-registered, with every result and every failure kept on the record.">
+<meta property="og:title" content="Where Memory Lives — K. T. Niedzwiecki">
+<meta property="og:description" content="What does the present need to keep from the past? Memory in aperiodic tilings, growing worlds and quantum error-correcting codes.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "K. T. Niedzwiecki",
+  "description": "Independent researcher, South Australia. Memory in geometry: aperiodic tilings, growing graphs, aperiodic surface codes.",
+  "address": {"@type": "PostalAddress", "addressRegion": "South Australia", "addressCountry": "AU"},
+  "sameAs": ["https://github.com/kekekatie"]
+}
+</script>
+<style>
+:root {
+  --bg: #fbf8f2;
+  --bg-raised: #ffffff;
+  --ink: #1d1b18;
+  --ink-soft: #57524a;
+  --ink-faint: #8a8378;
+  --line: #e6dfd2;
+  --gold: #b07a12;
+  --gold-soft: #f3e3bd;
+  --red: #b3412f;
+  --red-soft: #f6ddd6;
+  --green: #3f7a4a;
+  --green-soft: #dcebdd;
+  --tile-thick: rgba(176, 122, 18, 0.16);
+  --tile-thin: rgba(87, 82, 74, 0.08);
+  --tile-edge: rgba(87, 82, 74, 0.22);
+  --tile-front: rgba(214, 140, 20, 0.75);
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 6px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b0c10;
+    --bg-raised: #14161c;
+    --ink: #ece6da;
+    --ink-soft: #b4ad9f;
+    --ink-faint: #7d776c;
+    --line: #262932;
+    --gold: #e8b54d;
+    --gold-soft: #3a2f17;
+    --red: #e7826f;
+    --red-soft: #3a1f1a;
+    --green: #8fc79a;
+    --green-soft: #1c2e20;
+    --tile-thick: rgba(232, 181, 77, 0.13);
+    --tile-thin: rgba(236, 230, 218, 0.04);
+    --tile-edge: rgba(236, 230, 218, 0.13);
+    --tile-front: rgba(240, 170, 60, 0.8);
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.25);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0c10;
+  --bg-raised: #14161c;
+  --ink: #ece6da;
+  --ink-soft: #b4ad9f;
+  --ink-faint: #7d776c;
+  --line: #262932;
+  --gold: #e8b54d;
+  --gold-soft: #3a2f17;
+  --red: #e7826f;
+  --red-soft: #3a1f1a;
+  --green: #8fc79a;
+  --green-soft: #1c2e20;
+  --tile-thick: rgba(232, 181, 77, 0.13);
+  --tile-thin: rgba(236, 230, 218, 0.04);
+  --tile-edge: rgba(236, 230, 218, 0.13);
+  --tile-front: rgba(240, 170, 60, 0.8);
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 24px rgba(0,0,0,.25);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.65 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+a { color: var(--gold); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+h1, h2, h3 { font-family: "Newsreader", Georgia, serif; font-weight: 600; line-height: 1.2; margin: 0; }
+p { margin: 0 0 1em; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+@media (min-width: 720px) { .wrap { padding: 0 32px; } }
+
+/* ---------- hero ---------- */
+.hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+#tiling { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, var(--bg) 0%, var(--bg) 30%, transparent 75%);
+}
+@media (max-width: 720px) {
+  .hero::after { background: linear-gradient(180deg, color-mix(in srgb, var(--bg) 70%, transparent) 0%, var(--bg) 85%); }
+}
+.hero-inner { position: relative; z-index: 1; padding: 72px 0 64px; max-width: 620px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: 18px; }
+.hero h1 { font-size: clamp(34px, 6vw, 54px); font-weight: 400; letter-spacing: -.01em; }
+.hero h1 em { color: var(--gold); font-style: italic; }
+.lede { font-size: 19px; color: var(--ink-soft); margin-top: 22px; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.btn {
+  display: inline-block; padding: 10px 18px; border-radius: 999px; font-size: 15px; font-weight: 500;
+  text-decoration: none; border: 1px solid var(--line); color: var(--ink); background: var(--bg-raised);
+}
+.btn.primary { background: var(--gold); border-color: var(--gold); color: var(--bg); }
+.btn:hover { border-color: var(--gold); }
+
+/* ---------- sections ---------- */
+section { padding: 64px 0; border-bottom: 1px solid var(--line); }
+section > .wrap > h2 { font-size: clamp(26px, 4vw, 34px); margin-bottom: 8px; }
+.section-sub { color: var(--ink-soft); margin-bottom: 32px; max-width: 680px; }
+.two { display: grid; gap: 32px; }
+@media (min-width: 860px) { .two { grid-template-columns: 1fr 1fr; align-items: start; } }
+.prose { max-width: 680px; }
+.prose p { color: var(--ink-soft); }
+.prose strong { color: var(--ink); font-weight: 600; }
+
+figure { margin: 0; }
+figure img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+figcaption { font-size: 14px; color: var(--ink-faint); margin-top: 10px; }
+.wide-fig { margin-top: 28px; }
+
+/* ---------- paper series ---------- */
+.series { display: grid; gap: 14px; counter-reset: paper; }
+.paper {
+  display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px 20px; box-shadow: var(--shadow);
+}
+.paper .num {
+  grid-row: span 3; font-family: "Newsreader", serif; font-size: 30px; color: var(--gold); line-height: 1;
+}
+.paper h3 { font-size: 20px; }
+.paper .finding { color: var(--ink-soft); font-size: 15.5px; margin: 4px 0 6px; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; }
+.chip {
+  display: inline-block; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line);
+  color: var(--ink-soft); text-decoration: none; white-space: nowrap;
+}
+a.chip:hover { border-color: var(--gold); color: var(--gold); }
+.chip.doi { background: var(--gold-soft); border-color: transparent; color: var(--ink); }
+.chip.pending { border-style: dashed; color: var(--ink-faint); }
+
+/* ---------- ledger ---------- */
+.ledger { display: grid; gap: 20px; }
+@media (min-width: 860px) { .ledger { grid-template-columns: 1fr 1fr; } }
+.ledger-col { border-radius: 12px; padding: 22px 22px 8px; border: 1px solid var(--line); background: var(--bg-raised); }
+.ledger-col h3 { font-size: 20px; display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: none; }
+.held .dot { background: var(--green); }
+.didnt .dot { background: var(--red); }
+.ledger ul { list-style: none; padding: 0; margin: 0; }
+.ledger li { padding: 0 0 14px; font-size: 15.5px; color: var(--ink-soft); }
+.ledger li strong { color: var(--ink); font-weight: 600; display: block; }
+.ledger li .src { font-size: 13px; color: var(--ink-faint); }
+.ledger-note { margin-top: 18px; color: var(--ink-faint); font-size: 15px; max-width: 720px; font-style: italic; }
+
+/* ---------- arc / timeline ---------- */
+.arc { position: relative; display: grid; gap: 28px; }
+.arc::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); }
+.chapter { position: relative; padding-left: 36px; }
+.chapter::before {
+  content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--gold);
+}
+.chapter.now::before { background: var(--gold); }
+.chapter .when { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+.chapter h3 { font-size: 23px; margin: 2px 0 8px; }
+.chapter p { color: var(--ink-soft); max-width: 700px; }
+.chapter ul { margin: 0 0 4px; padding-left: 18px; color: var(--ink-soft); font-size: 15.5px; }
+.chapter li { margin-bottom: 8px; }
+.chapter li .meta { margin-top: 4px; }
+
+/* ---------- method / compass ---------- */
+.method { display: grid; gap: 16px; }
+@media (min-width: 720px) { .method { grid-template-columns: repeat(3, 1fr); } }
+.card { background: var(--bg-raised); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+.card h3 { font-size: 19px; margin-bottom: 6px; }
+.card p { color: var(--ink-soft); font-size: 15.5px; margin: 0; }
+blockquote.compass {
+  margin: 32px 0 0; padding: 22px 24px; border-left: 3px solid var(--gold); background: var(--gold-soft);
+  border-radius: 0 12px 12px 0; font-family: "Newsreader", serif; font-size: 19px; line-height: 1.55;
+}
+blockquote.compass ol { margin: 8px 0 8px; padding-left: 22px; }
+blockquote.compass cite { display: block; font-family: "Inter", sans-serif; font-style: normal; font-size: 13px; color: var(--ink-soft); }
+
+/* ---------- ai box ---------- */
+.aibox {
+  display: grid; gap: 10px; background: var(--bg-raised); border: 1px dashed var(--gold);
+  border-radius: 12px; padding: 22px;
+}
+.aibox h3 { font-size: 21px; }
+.aibox p { color: var(--ink-soft); margin: 0; }
+.aibox code { font-size: 14px; background: var(--gold-soft); padding: 1px 6px; border-radius: 4px; }
+.aibox ul { margin: 0; padding-left: 18px; color: var(--ink-soft); }
+
+footer { padding: 40px 0 56px; color: var(--ink-faint); font-size: 14.5px; }
+footer .links { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 14px; }
+.theme-toggle {
+  position: absolute; top: 16px; right: 16px; z-index: 2; background: var(--bg-raised); border: 1px solid var(--line);
+  color: var(--ink-soft); border-radius: 999px; padding: 6px 12px; font: 13px "Inter", sans-serif; cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="tiling" aria-hidden="true"></canvas>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">◐ theme</button>
+  <div class="wrap">
+    <div class="hero-inner">
+      <div class="eyebrow">K. T. Niedzwiecki · Independent researcher · South Australia</div>
+      <h1>What does the present need to <em>keep</em> from the past?</h1>
+      <p class="lede">A research programme on where memory lives in geometry: in aperiodic tilings, in worlds that grow themselves, and in the quantum error-correcting codes that have to remember to work. Every prediction is frozen before the code that tests it, and every failure stays on the record.</p>
+      <div class="cta">
+        <a class="btn primary" href="#series">Start with the current papers</a>
+        <a class="btn" href="#arc">See the whole arc</a>
+        <a class="btn" href="https://github.com/kekekatie/geometric-impedance">The repository</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ THE IDEA ============ -->
+<section id="idea">
+  <div class="wrap">
+    <div class="two">
+      <div class="prose">
+        <h2>The idea in one breath</h2>
+        <p style="margin-top:14px">A perfect repeating crystal looks the same everywhere, so where you are tells you nothing. A random jumble has no shared structure to hold anything at all. <strong>Aperiodic tilings sit in between.</strong> Every patch of a Penrose or Ammann–Beenker tiling looks like some other patch somewhere, but zoom out far enough and no place is identical to any other.</p>
+        <p>So every place carries a hidden <strong>address</strong>. Similarity gives a world its kinds and its laws; uniqueness gives it individuals, distance and history. That double nature is why these tilings are a good laboratory for one question asked again and again at different scales: <strong>what must be kept so the present can still decide well?</strong></p>
+        <p>The same question turns out to be a practical one for quantum computers. When a qubit is lost, how much of the past record does the decoder actually need, and where on the chip does that memory live?</p>
+      </div>
+      <figure>
+        <img src="exploratory/accretion_pilot/penrose_address_environment/figures/twins.png" alt="Two circular patches of Penrose tiling, identical in gold out to 15 edges, each with a single red tile where it first differs from its twin; on the right their hidden addresses sit close together in the perpendicular-space window." loading="lazy">
+        <figcaption><strong>Twins.</strong> Two places 21 edges apart in the tiling are identical out to 15 edges (gold), and first differ at the red tile. In the hidden “window” coordinate they are neighbours. <a href="https://github.com/kekekatie/geometric-impedance/tree/master/exploratory/accretion_pilot/penrose_address_environment">Source</a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CURRENT SERIES ============ -->
+<section id="series">
+  <div class="wrap">
+    <h2>Start here: aperiodic surface codes</h2>
+    <p class="section-sub">The current series (November 2026 onward). Surface codes are built on Ammann–Beenker and Penrose tilings. A data qubit is lost at an unknown time, and we ask exactly which past stabilizer readings the decoder needs. Every number comes from exhaustive enumeration of the fault histories, so even tiny effects carry no sampling error.</p>
+
+    <div class="series">
+      <article class="paper">
+        <div class="num">0</div>
+        <h3>How Much of the Past Does a Surface Code Need?</h3>
+        <p class="finding">Introduces the bounded committed-frame decoder. At distance 3, the four checks touching the lost edge (the “Narrow Now”) carry nearly all of the archive’s value.</p>
+        <div class="meta"><a class="chip doi" href="https://doi.org/10.5281/zenodo.24358202">DOI 10.5281/zenodo.24358202</a></div>
+      </article>
+
+      <article class="paper">
+        <div class="num">1</div>
+        <h3>Which Past Readings Matter? Local Boundary Topology in Aperiodic Surface Codes</h3>
+        <p class="finding">Local boundary shape decides where memory lives. A protruding “Corner Ear” face creates 16–27× omission bottlenecks, while balanced “Middle Yard” faces back each other up. A 2×2 role reversal across both tilings confirms the cause.</p>
+        <div class="meta"><a class="chip doi" href="https://doi.org/10.5281/zenodo.24492346">DOI 10.5281/zenodo.24492346</a><a class="chip" href="https://github.com/kekekatie/geometric-impedance/tree/experiment/role-reversal-omission-2026-11-22/exploratory/role_reversal_omission_2026-11-22">data &amp; code</a></div>
+      </article>
+
+      <article class="paper">
+        <div class="num">2</div>
+        <h3>From Backup to Synergy: Dynamic Scar Accretion and k=2 Straddling Faults</h3>
+        <p class="finding">Growing the tiling tile by tile around a live scar gives a three-phase life cycle: exposed, healed, then buried. Burial flips the two neighbouring faces from backing each other up to genuine synergy, and the flip comes entirely from two-fault histories.</p>
+        <div class="meta"><span class="chip pending">DOI coming</span><a class="chip" href="https://github.com/kekekatie/geometric-impedance/tree/experiment/dynamic-growth-scar-2026-11-25/exploratory/dynamic_growth_scar_2026-11-25">data &amp; code</a></div>
+      </article>
+
+      <article class="paper">
+        <div class="num">3</div>
+        <h3>From One Ring to Two: Memory Lightcones, Two-Scar Interactions, and Shared-Clock Coupling</h3>
+        <p class="finding">Stepping from distance 3 to 4 moves the memory lightcone out by exactly one ring of Z-faces (96.7–100% recovered) and makes the Corner-Ear bottleneck vanish. Two scars couple in three distinct ways: same-route collision, shared logical bridges, and a shared unknown clock. 42.87 million histories, 0 mismatches in the spot checks.</p>
+        <div class="meta"><span class="chip pending">DOI coming</span><a class="chip" href="https://github.com/kekekatie/geometric-impedance/tree/experiment/two-scar-lightcone-d4-2026-11-28/exploratory/two_scar_lightcone_d4_2026-11-28">data &amp; code</a></div>
+      </article>
+
+      <article class="paper">
+        <div class="num">4</div>
+        <h3>Two Kinds of Zero and a Shared-Clock Beacon: Defect Species Selectivity</h3>
+        <p class="finding"><em>“B can have nothing to say about A’s answer once the time is known, yet still help decide A’s answer by telling us what time it was.”</em> Bit-flip and phase-flip scars decouple exactly when the onset time is known, but couple through the clock when it is hidden. Witness histories show B’s 1,000:1 timing clue flipping A from wrong to right.</p>
+        <div class="meta"><span class="chip pending">DOI coming</span><a class="chip" href="https://github.com/kekekatie/geometric-impedance/tree/experiment/mixed-species-d4-2026-11-30/exploratory/mixed_species_d4_2026-11-30">data &amp; code</a></div>
+      </article>
+    </div>
+
+    <figure class="wide-fig">
+      <img src="site/lightcone_d4.png" alt="Left: bar chart showing that at distance 4, Ring 1 recovers 55–68% of archive gain but adding Ring 2 Z-faces recovers 96.7–100% across four sites. Right: exact decomposition of the k=2 synergy-redundancy tug of war for the Penrose and Ammann–Beenker corner ears." loading="lazy">
+      <figcaption><strong>The memory lightcone steps out one ring.</strong> At distance 4, the four nearest checks (blue) no longer hold most of the memory, but adding one ring of Z-faces (orange) restores almost all of it. From Paper 3.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ LEDGER ============ -->
+<section id="ledger">
+  <div class="wrap">
+    <h2>What held, and what didn’t</h2>
+    <p class="section-sub">Every experiment here was frozen in a protocol at a recorded commit before any scoring. That makes the misses as informative as the hits, so both are listed.</p>
+    <div class="ledger">
+      <div class="ledger-col held">
+        <h3><span class="dot"></span>Held</h3>
+        <ul>
+          <li><strong>The “Narrow Now” at distance 3</strong>About 97–99% of the archive’s value lives in the four checks touching the lost edge, in both tilings.<br><span class="src">Papers 0–1</span></li>
+          <li><strong>One ring per distance step</strong>At distance 4 the lightcone moves out by exactly one ring of Z-faces; the extra X-checks add exactly 0%.<br><span class="src">Paper 3</span></li>
+          <li><strong>Same-route collisions re-ignite single faults</strong>11.7–13.1× super-additive, in both tilings.<br><span class="src">Paper 3</span></li>
+          <li><strong>A known clock decouples sectors; a hidden clock couples them</strong>4 for 4, with exact algebraic zeros at known time.<br><span class="src">Paper 4</span></li>
+          <li><strong>A coherent probe reads a quasicrystal’s address</strong>Ammann–Beenker keeps its identity through its perpendicular-space coordinate after the graph is scrambled (AUC 0.986); Penrose does not (0.661).<br><span class="src">Silent Corruption</span></li>
+        </ul>
+      </div>
+      <div class="ledger-col didnt">
+        <h3><span class="dot"></span>Didn’t hold</h3>
+        <ul>
+          <li><strong>The Corner-Ear bottleneck does not scale</strong>The 16–27× bottleneck vanished at distance 4 (1.01–1.21×). It was a distance-3, single-fault effect. Cleanly falsified.<br><span class="src">Paper 3, H2</span></li>
+          <li><strong>Separated scars were predicted additive. They weren’t.</strong>The residual was traced in the next paper to the decoder’s global committed frame.<br><span class="src">Paper 3 H1 → Paper 4</span></li>
+          <li><strong>A predicted ordering failed</strong>Penrose lightcone-touching scars came out <em>below</em> the separated control (0.884×), showing unexpected screening that is still unexplained.<br><span class="src">Paper 4, S3</span></li>
+          <li><strong>Free fall in a self-laying world</strong>No clear effect where one was predicted, and bodies fell the <em>other</em> way.<br><span class="src">accretion pilot, <code>free_fall/</code></span></li>
+          <li><strong>The original GIV framework</strong>The 2025–early 2026 cross-scale theory has been retired as an explanation and kept as an honest archive of where this began.<br><span class="src">see the arc below</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="ledger-note">“When it fights back against what you were hoping for, that isn’t failure: it’s the thing telling you what it actually is. Listen.”</p>
+  </div>
+</section>
+
+<!-- ============ ARC ============ -->
+<section id="arc">
+  <div class="wrap">
+    <h2>The whole arc</h2>
+    <p class="section-sub">From a cosmic-scale hunch to exact counting on small codes. The question stayed the same; the instruments got sharper.</p>
+
+    <div class="arc">
+      <div class="chapter">
+        <div class="when">2025 – January 2026</div>
+        <h3>Where it started: geometric impedance of the vacuum</h3>
+        <p>A first, wide-open framework proposing that geometric structure shapes physics at every scale, from meson decays to galaxy rotation. It was ambitious and mostly pattern-matching. It has since been retired as an explanation, but its central hunch, that history and geometry are a kind of memory, carried forward.</p>
+        <ul>
+          <li><em>Temporal Echo</em>: apparent dark matter read as integrated dynamical history. <div class="meta"><a class="chip doi" href="https://doi.org/10.5281/zenodo.17718939">DOI 10.5281/zenodo.17718939</a></div></li>
+          <li>The original website, kept as an archive. <div class="meta"><a class="chip" href="https://kekekatie.github.io/giv-theory/">GIV archive site</a></div></li>
+        </ul>
+      </div>
+
+      <div class="chapter">
+        <div class="when">Mid 2026</div>
+        <h3>Memory in quasicrystals</h3>
+        <p>Turning the hunch into measurements on Penrose and Ammann–Beenker tilings. Where does an aperiodic structure keep its identity, and what survives when its connections are scrambled?</p>
+        <ul>
+          <li><em>Silent Corruption in Aperiodic Substrates</em>: the exo/endo distinction, measured directly. <div class="meta"><a class="chip doi" href="https://doi.org/10.5281/zenodo.20405271">DOI 10.5281/zenodo.20405271</a><a class="chip" href="https://github.com/kekekatie/geometric-impedance/tree/master/silent_corruption">data &amp; code</a></div></li>
+          <li><em>Address or Weave</em>. <div class="meta"><a class="chip doi" href="https://doi.org/10.5281/zenodo.20322776">DOI 10.5281/zenodo.20322776</a></div></li>
+          <li><em>Where Memory Can Live: A Taxonomy of Persistence</em>. <div class="meta"><a class="chip doi" href="https://doi.org/10.5281/zenodo.21200994">DOI 10.5281/zenodo.21200994</a></div></li>
+          <li><em>Where the Universe Remembers</em>: a geometric-memory reading of dark matter, with three documented negative results and one pre-registered prediction. <div class="meta"><a class="chip" href="where-the-universe-remembers.html">read</a><a class="chip doi" href="https://doi.org/10.5281/zenodo.21211483">prediction DOI 10.5281/zenodo.21211483</a></div></li>
+        </ul>
+      </div>
+
+      <div class="chapter">
+        <div class="when">September – October 2026</div>
+        <h3>Growing worlds: the self-laying now</h3>
+        <p>Instead of studying finished tilings, letting them grow one slice at a time. Each new “now” lays itself down within what the past allows. Which choices leave readable traces, and when does an old difference become causally relevant again?</p>
+        <ul>
+          <li><em>When the Past Matters: Retained Structure, Readable Traces, and Causal Relevance in Two Growing Graph Models</em>. <div class="meta"><a class="chip doi" href="https://doi.org/10.5281/zenodo.22759878">DOI 10.5281/zenodo.22759878</a><a class="chip" href="https://github.com/kekekatie/geometric-impedance/tree/master/exploratory/accretion_pilot">the accretion pilot</a></div></li>
+          <li><em>What Should a Memory Keep? Consequence Beats Surprise</em>: keeping what can still change a decision gives 44% lower regret than keeping what was surprising. <div class="meta"><span class="chip pending">DOI coming</span><a class="chip" href="https://github.com/kekekatie/geometric-impedance/tree/master/exploratory/surprise_vs_consequence">paper &amp; code</a></div></li>
+        </ul>
+      </div>
+
+      <div class="chapter now">
+        <div class="when">November 2026 – now</div>
+        <h3>Aperiodic surface codes</h3>
+        <p>The same question asked of a real engineering object, with exact answers: which past readings does a quantum error-correcting code need when it loses a qubit? <a href="#series">The five-paper series above.</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ METHOD ============ -->
+<section id="method">
+  <div class="wrap">
+    <h2>How the work is made</h2>
+    <p class="section-sub">Human-led, independent, and built in open collaboration with AI systems.</p>
+    <div class="method">
+      <div class="card"><h3>Pre-registered</h3><p>Hypotheses are frozen in a <code>PROTOCOL.md</code> at a recorded commit before the code that tests them is run. Each paper lists its commits.</p></div>
+      <div class="card"><h3>Exact where possible</h3><p>Fault histories are enumerated exhaustively rather than sampled, and independent full-table spot checks confirm the fast decoders.</p></div>
+      <div class="card"><h3>Collaborative</h3><p>Designed and directed by K. T. Niedzwiecki with AI collaborators (GPT “Astra”, Gemini, Claude), each credited for their part. Scientific direction and responsibility rest with the author.</p></div>
+    </div>
+    <blockquote class="compass">
+      The compass used when lost:
+      <ol>
+        <li>Relationality. Information. 1s and 0s.</li>
+        <li>The path of least resistance, always.</li>
+        <li>Things doing thing things.</li>
+      </ol>
+      <cite><a href="https://github.com/kekekatie/geometric-impedance/blob/master/THREE_COMMANDMENTS.md">The Three Commandments</a>, an origin note</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- ============ AI HELPERS ============ -->
+<section id="ai">
+  <div class="wrap">
+    <div class="aibox">
+      <h3>Exploring this with an AI assistant?</h3>
+      <p>Much of the work lives on dated branches of the repository rather than on its front page. These files are written to help a newcomer, human or AI, find their way:</p>
+      <ul>
+        <li><a href="llms.txt"><code>llms.txt</code></a>: a plain-text map of the programme, the papers and their DOIs.</li>
+        <li><a href="https://github.com/kekekatie/geometric-impedance/blob/master/JEWELS.md"><code>JEWELS.md</code></a>: where the earlier work lives across branches.</li>
+        <li><a href="https://github.com/kekekatie/geometric-impedance/blob/master/exploratory/accretion_pilot/RESUME_HERE.md"><code>RESUME_HERE.md</code></a>: the guiding ideas, in the programme’s own words.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a href="https://github.com/kekekatie/geometric-impedance">GitHub repository</a>
+      <a href="https://zenodo.org/search?q=Niedzwiecki">Zenodo records</a>
+      <a href="#series">Current papers</a>
+    </div>
+    <div>K. T. Niedzwiecki · Independent researcher, South Australia · Papers are open access on Zenodo.</div>
+  </div>
+</footer>
+
+<script>
+/* ---------- theme toggle (remembered per browser, optional) ---------- */
+(function () {
+  var root = document.documentElement;
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('themeToggle').addEventListener('click', function () {
+    var cur = root.getAttribute('data-theme');
+    if (!cur) cur = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    window.dispatchEvent(new Event('themechange'));
+  });
+})();
+
+/* ---------- a Penrose tiling that lays itself, slice by slice ----------
+   de Bruijn's pentagrid method: every crossing of two grid lines becomes one rhombus.
+   Tiles appear outward from a seed; the newest "now" glows gold, then settles. */
+(function () {
+  var canvas = document.getElementById('tiling');
+  var ctx = canvas.getContext('2d');
+  var E = [], j;
+  for (j = 0; j < 5; j++) E.push([Math.cos(2 * Math.PI * j / 5), Math.sin(2 * Math.PI * j / 5)]);
+  var G = [0.13, 0.27, 0.31, 0.09, -0.80];   // offsets summing to zero: a genuine Penrose tiling
+  var N = 13, R = 12;
+  var tiles = [];
+  for (var r = 0; r < 5; r++) for (var s = r + 1; s < 5; s++) {
+    var er = E[r], es = E[s], det = er[0] * es[1] - er[1] * es[0];
+    for (var kr = -N; kr <= N; kr++) for (var ks = -N; ks <= N; ks++) {
+      var a = kr - G[r], b = ks - G[s];
+      var zx = (a * es[1] - b * er[1]) / det, zy = (er[0] * b - es[0] * a) / det;
+      if (zx * zx + zy * zy > R * R) continue;
+      var K = [];
+      for (j = 0; j < 5; j++) K.push(Math.ceil(zx * E[j][0] + zy * E[j][1] + G[j]));
+      K[r] = kr; K[s] = ks;
+      var px = 0, py = 0;
+      for (j = 0; j < 5; j++) { px += K[j] * E[j][0]; py += K[j] * E[j][1]; }
+      var p0 = [px, py], p1 = [px + er[0], py + er[1]], p2 = [px + er[0] + es[0], py + er[1] + es[1]], p3 = [px + es[0], py + es[1]];
+      var cx = (p0[0] + p2[0]) / 2, cy = (p0[1] + p2[1]) / 2;
+      var d = s - r;
+      tiles.push({ pts: [p0, p1, p2, p3], thick: (d === 1 || d === 4), dist: Math.hypot(cx, cy) + 0.9 * Math.sin(cx * 1.7 + cy * 0.6) });
+    }
+  }
+  tiles.sort(function (t1, t2) { return t1.dist - t2.dist; });
+
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W, H, scale, ox, oy, colors, start = null, DURATION = 9000;
+
+  function readColors() {
+    var cs = getComputedStyle(document.documentElement);
+    colors = { thick: cs.getPropertyValue('--tile-thick'), thin: cs.getPropertyValue('--tile-thin'),
+               edge: cs.getPropertyValue('--tile-edge'), front: cs.getPropertyValue('--tile-front') };
+  }
+  function resize() {
+    var dpr = window.devicePixelRatio || 1;
+    W = canvas.clientWidth; H = canvas.clientHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var narrow = W < 720;
+    scale = narrow ? 20 : 26;
+    ox = narrow ? W * 0.5 : W * 0.74;
+    oy = narrow ? H * 0.32 : H * 0.5;
+  }
+  function draw(progress) {
+    ctx.clearRect(0, 0, W, H);
+    var n = Math.floor(tiles.length * progress);
+    var frontBand = Math.max(1, Math.floor(tiles.length * 0.035));
+    ctx.lineWidth = 0.75;
+    for (var i = 0; i < n; i++) {
+      var t = tiles[i], p = t.pts;
+      ctx.beginPath();
+      ctx.moveTo(ox + p[0][0] * scale, oy + p[0][1] * scale);
+      for (var q = 1; q < 4; q++) ctx.lineTo(ox + p[q][0] * scale, oy + p[q][1] * scale);
+      ctx.closePath();
+      var isFront = progress < 1 && i > n - frontBand;
+      ctx.fillStyle = isFront ? colors.front : (t.thick ? colors.thick : colors.thin);
+      ctx.fill();
+      ctx.strokeStyle = colors.edge;
+      ctx.stroke();
+    }
+  }
+  function frame(ts) {
+    if (start === null) start = ts;
+    var p = Math.min(1, (ts - start) / DURATION);
+    var eased = 1 - Math.pow(1 - p, 2.2);
+    draw(eased);
+    if (p < 1) requestAnimationFrame(frame);
+  }
+  readColors(); resize();
+  if (reduce) draw(1); else requestAnimationFrame(frame);
+  var done = function () { return reduce || (start !== null && performance.now() - start >= DURATION); };
+  window.addEventListener('resize', function () { resize(); if (done()) draw(1); });
+  window.addEventListener('themechange', function () { readColors(); if (done()) draw(1); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function () { readColors(); if (done()) draw(1); });
+})();
+</script>
+</body>
+</html>
