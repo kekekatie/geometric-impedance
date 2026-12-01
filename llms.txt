@@ -17,10 +17,10 @@ The branch map is JEWELS.md.
 ## Current series: aperiodic surface codes (Nov 2026 onward)
 
 - Paper 0, "How Much of the Past Does a Surface Code Need?" (DOI 10.5281/zenodo.24358202): bounded committed-frame decoder; at distance 3 the four checks touching a lost edge ("Narrow Now") carry nearly all archival value.
-- Paper 1, "Which Past Readings Matter? Local Boundary Topology in Aperiodic Surface Codes" (DOI 10.5281/zenodo.24492346): Corner-Ear faces create 16–27x omission bottlenecks; Middle-Yard faces back each other up. Branch: experiment/role-reversal-omission-2026-11-22.
-- Paper 2, "From Backup to Synergy: Dynamic Scar Accretion and k=2 Straddling Faults" (DOI pending): exposed → healed → buried life cycle; burial flips backup into synergy. Branch: experiment/dynamic-growth-scar-2026-11-25.
-- Paper 3, "From One Ring to Two: Memory Lightcones, Two-Scar Interactions, and Shared-Clock Coupling" (draft): distance 4 moves the memory lightcone out one Z-face ring. Branches: experiment/scale-ladder-d4-2026-11-27, experiment/two-scar-lightcone-d4-2026-11-28.
-- Paper 4, "Two Kinds of Zero and a Shared-Clock Beacon" (draft): opposite defect species decouple at known onset time and couple through a hidden shared clock. Branches: experiment/separated-ghost-d4-2026-11-30, experiment/mixed-species-d4-2026-11-30.
+- Paper 1, "Which Archived Syndrome Rounds Matter for Qubit-Loss Decoding?" (PDF title: "Which Past Readings Matter? Local Boundary Topology in Aperiodic Surface Codes"; DOI 10.5281/zenodo.24492346): Corner-Ear faces create 16–27x omission bottlenecks; Middle-Yard faces back each other up. Branch: experiment/role-reversal-omission-2026-11-22.
+- Paper 2, "From Backup to Synergy: Dynamic Scar Accretion and k=2 Straddling Faults" (DOI 10.5281/zenodo.24558858): exposed → healed → buried life cycle; burial flips backup into synergy. Branch: experiment/dynamic-growth-scar-2026-11-25.
+- Paper 3, "From One Ring to Two: Memory Lightcones, Two-Scar Interactions, and Shared-Clock Coupling" (DOI 10.5281/zenodo.24644747): distance 4 moves the memory lightcone out one Z-face ring. Branches: experiment/scale-ladder-d4-2026-11-27, experiment/two-scar-lightcone-d4-2026-11-28.
+- Paper 4, "Two Kinds of Zero and a Shared-Clock Beacon" (DOI 10.5281/zenodo.24701908): opposite defect species decouple at known onset time and couple through a hidden shared clock. Branches: experiment/separated-ghost-d4-2026-11-30, experiment/mixed-species-d4-2026-11-30.
 
 ## Earlier work
 
@@ -29,7 +29,7 @@ The branch map is JEWELS.md.
 - Where Memory Can Live: A Taxonomy of Persistence (DOI 10.5281/zenodo.21200994).
 - Where the Universe Remembers (where-the-universe-remembers.html on master; pre-registered prediction DOI 10.5281/zenodo.21211483).
 - When the Past Matters: Retained Structure, Readable Traces, and Causal Relevance in Two Growing Graph Models (DOI 10.5281/zenodo.22759878): exploratory/accretion_pilot/ on master.
-- What Should a Memory Keep? Consequence Beats Surprise: exploratory/surprise_vs_consequence/ on master.
+- What Should a Memory Keep? Consequence Beats Surprise (DOI 10.5281/zenodo.22973802): exploratory/surprise_vs_consequence/ on master.
 - Origin (2025–Jan 2026, retired as an explanation, kept as an archive): Geometric Impedance of the Vacuum, https://kekekatie.github.io/giv-theory/ ; Temporal Echo (DOI 10.5281/zenodo.17718939).
 
 ## Orientation files
