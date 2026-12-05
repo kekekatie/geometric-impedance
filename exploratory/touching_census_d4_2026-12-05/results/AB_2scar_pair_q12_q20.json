@@ -1,0 +1,30 @@
+{
+  "patch": "AB_2scar",
+  "qubits": [
+    12,
+    20
+  ],
+  "b5": 0,
+  "b6": 1,
+  "ovR1": 1,
+  "ovR12": 5,
+  "G0_pp": 0.005757748490030458,
+  "G_A_pp": 0.010491897248499946,
+  "G_B_pp": 0.010555872231722507,
+  "G_AB_pp": 0.011643446946506038,
+  "net_sum_pp": 0.009532272500161537,
+  "net_AB_pp": 0.00588569845647558,
+  "dG_true_pp": -0.0036465740436859564,
+  "R_true": 0.6174496644295303,
+  "by_k_pp": [
+    0.0,
+    0.0,
+    0.011643446946506038
+  ],
+  "validation": {
+    "direct_fullscan_checks": 14,
+    "direct_fullscan_mismatches": 0,
+    "max_posterior_difference": 0.0
+  },
+  "elapsed_seconds": 639.24
+}

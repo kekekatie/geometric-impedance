@@ -1,0 +1,30 @@
+{
+  "patch": "Pen_d4_mid",
+  "qubits": [
+    3,
+    11
+  ],
+  "b5": 0,
+  "b6": 2,
+  "ovR1": 0,
+  "ovR12": 4,
+  "G0_pp": 0.007002916508757765,
+  "G_A_pp": 0.011877495647206797,
+  "G_B_pp": 0.008067085193912131,
+  "G_AB_pp": 0.012941664332361165,
+  "net_sum_pp": 0.0059387478236033985,
+  "net_AB_pp": 0.0059387478236034,
+  "dG_true_pp": 1.734723475976807e-18,
+  "R_true": 1.0000000000000002,
+  "by_k_pp": [
+    0.0,
+    0.0,
+    0.012941664332361165
+  ],
+  "validation": {
+    "direct_fullscan_checks": 8,
+    "direct_fullscan_mismatches": 0,
+    "max_posterior_difference": 0.0
+  },
+  "elapsed_seconds": 404.66
+}
