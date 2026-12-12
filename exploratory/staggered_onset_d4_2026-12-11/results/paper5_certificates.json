@@ -1,0 +1,2507 @@
+{
+  "cert_A_spot_checks": {
+    "groups": {
+      "initial_staggering_D1_D3": {
+        "checks": 44,
+        "mismatches": 0,
+        "max_diff": 0.0,
+        "files": {
+          "Pen_d4_mid_single_q3_by_onset.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_d4_mid_single_q4_by_onset.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_d4_mid_single_q5_by_onset.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_d4_mid_single_q9_by_onset.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_2scar_single_q5_by_onset.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_2scar_single_q10_by_onset.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_2scar_single_q12_by_onset.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_coll_staggered.json": {
+            "checks": 8,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_touch_staggered.json": {
+            "checks": 8,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_coll2_staggered.json": {
+            "checks": 14,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_touch_staggered.json": {
+            "checks": 14,
+            "mismatches": 0,
+            "max_diff": 0.0
+          }
+        }
+      },
+      "within_archive_forensic": {
+        "checks": 0,
+        "mismatches": 0,
+        "max_diff": 0.0,
+        "files": {
+          "forensic_addendum.json": {
+            "missing": true
+          }
+        }
+      },
+      "past_live_A1_A3": {
+        "checks": 48,
+        "mismatches": 0,
+        "max_diff": 0.0,
+        "files": {
+          "Pen_d4_mid_single_q3_t13.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_d4_mid_single_q4_t13.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_d4_mid_single_q5_t13.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_d4_mid_single_q9_t13.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_2scar_single_q5_t13.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_2scar_single_q10_t13.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_2scar_single_q12_t13.json": {
+            "checks": 0,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_coll_arrow_t13.json": {
+            "checks": 8,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_touch_arrow_t13.json": {
+            "checks": 8,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_coll2_arrow_t13.json": {
+            "checks": 16,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_touch_arrow_t13.json": {
+            "checks": 16,
+            "mismatches": 0,
+            "max_diff": 0.0
+          }
+        }
+      },
+      "one_beat_seam_S1_S3": {
+        "checks": 48,
+        "mismatches": 0,
+        "max_diff": 0.0,
+        "files": {
+          "Pen_coll_seam_t23.json": {
+            "checks": 8,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_touch_seam_t23.json": {
+            "checks": 8,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_coll2_seam_t23.json": {
+            "checks": 16,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_touch_seam_t23.json": {
+            "checks": 16,
+            "mismatches": 0,
+            "max_diff": 0.0
+          }
+        }
+      },
+      "moving_seam_M1_M3": {
+        "checks": 304,
+        "mismatches": 0,
+        "max_diff": 1.1102230246251565e-16,
+        "files": {
+          "Pen_d4_mid_seam_12.json": {
+            "checks": 52,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "Pen_d4_mid_seam_34.json": {
+            "checks": 60,
+            "mismatches": 0,
+            "max_diff": 0.0
+          },
+          "AB_2scar_seam_12.json": {
+            "checks": 88,
+            "mismatches": 0,
+            "max_diff": 6.505213034913027e-19
+          },
+          "AB_2scar_seam_34.json": {
+            "checks": 104,
+            "mismatches": 0,
+            "max_diff": 1.1102230246251565e-16
+          }
+        }
+      }
+    },
+    "grand_total_checks": 444,
+    "grand_total_mismatches": 0,
+    "grand_max_posterior_difference": 1.1102230246251565e-16,
+    "notes": "Every spot check evaluates a distinct (patch, seam, erasure_family, onset_pair, arm) query at deterministic config IDs (cid = 25013, 50026, ...). Within a single run, each sampled cid checks both thin and thick arms; across runs on the same patch, the same ordinary-fault config IDs (25013, 50026, 75039, 100052) are revisited under different seams and onset combinations (2 unique ordinary-fault configs on Pen_d4_mid and 4 on AB_2scar per erasure family)."
+  },
+  "cert_D_k1_counting": {
+    "Pen_coll": {
+      "N_arch=3": {
+        "cells": {
+          "(1,1)": {
+            "total_credit_units": "2",
+            "total_dG_k1_pp_exact": 0.13717477631860797,
+            "by_round_credit_units": {
+              "0": "1",
+              "2": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06858738815930399,
+              "2": 0.06858738815930399
+            },
+            "contributing_faults": {
+              "X7@t0": "1",
+              "X7@t2": "1"
+            }
+          },
+          "(1,2)": {
+            "total_credit_units": "3",
+            "total_dG_k1_pp_exact": 0.20576216447791199,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "2": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06858738815930399,
+              "1": 0.06858738815930399,
+              "2": 0.06858738815930399
+            },
+            "contributing_faults": {
+              "X7@t0": "1",
+              "X7@t1": "1",
+              "X7@t2": "1"
+            }
+          },
+          "(2,1)": {
+            "total_credit_units": "3",
+            "total_dG_k1_pp_exact": 0.20576216447791199,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "2": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06858738815930399,
+              "1": 0.06858738815930399,
+              "2": 0.06858738815930399
+            },
+            "contributing_faults": {
+              "X7@t0": "1",
+              "X7@t1": "1",
+              "X7@t2": "1"
+            }
+          }
+        },
+        "sim_units": "2",
+        "stag_units": "3",
+        "increment_units": "1",
+        "increment_pp_unrounded": 0.06858738815930399,
+        "exact_ratio": "3/2",
+        "exact_ratio_float": 1.5,
+        "unit_k1_full_pp_unrounded": 0.06858738815930399
+      },
+      "N_arch=4": {
+        "cells": {
+          "(2,2)": {
+            "total_credit_units": "3",
+            "total_dG_k1_pp_exact": 0.20576216447791199,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "3": "1",
+              "4": "0"
+            },
+            "by_round_pp": {
+              "0": 0.06858738815930399,
+              "1": 0.06858738815930399,
+              "3": 0.06858738815930399,
+              "4": 0.0
+            },
+            "contributing_faults": {
+              "MZ15@t4": "-1",
+              "X7@t0": "1",
+              "X7@t1": "1",
+              "X7@t3": "1",
+              "X7@t4": "1"
+            }
+          },
+          "(2,3)": {
+            "total_credit_units": "4",
+            "total_dG_k1_pp_exact": 0.27434955263721594,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "2": "1",
+              "3": "1",
+              "4": "0"
+            },
+            "by_round_pp": {
+              "0": 0.06858738815930399,
+              "1": 0.06858738815930399,
+              "2": 0.06858738815930399,
+              "3": 0.06858738815930399,
+              "4": 0.0
+            },
+            "contributing_faults": {
+              "MZ15@t4": "-1",
+              "X7@t0": "1",
+              "X7@t1": "1",
+              "X7@t2": "1",
+              "X7@t3": "1",
+              "X7@t4": "1"
+            }
+          },
+          "(3,2)": {
+            "total_credit_units": "4",
+            "total_dG_k1_pp_exact": 0.27434955263721594,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "2": "1",
+              "3": "1",
+              "4": "0"
+            },
+            "by_round_pp": {
+              "0": 0.06858738815930399,
+              "1": 0.06858738815930399,
+              "2": 0.06858738815930399,
+              "3": 0.06858738815930399,
+              "4": 0.0
+            },
+            "contributing_faults": {
+              "MZ15@t4": "-1",
+              "X7@t0": "1",
+              "X7@t1": "1",
+              "X7@t2": "1",
+              "X7@t3": "1",
+              "X7@t4": "1"
+            }
+          }
+        },
+        "sim_units": "3",
+        "stag_units": "4",
+        "increment_units": "1",
+        "increment_pp_unrounded": 0.06858738815930399,
+        "exact_ratio": "4/3",
+        "exact_ratio_float": 1.3333333333333333,
+        "unit_k1_full_pp_unrounded": 0.06858738815930399
+      }
+    },
+    "AB_coll2": {
+      "N_arch=3": {
+        "cells": {
+          "(1,1)": {
+            "total_credit_units": "2",
+            "total_dG_k1_pp_exact": 0.12782201647867616,
+            "by_round_credit_units": {
+              "0": "1",
+              "2": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06391100823933808,
+              "2": 0.06391100823933808
+            },
+            "contributing_faults": {
+              "X8@t0": "1",
+              "X8@t2": "1"
+            }
+          },
+          "(1,2)": {
+            "total_credit_units": "3",
+            "total_dG_k1_pp_exact": 0.19173302471801426,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "2": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06391100823933808,
+              "1": 0.06391100823933808,
+              "2": 0.06391100823933808
+            },
+            "contributing_faults": {
+              "X8@t0": "1",
+              "X8@t1": "1",
+              "X8@t2": "1"
+            }
+          },
+          "(2,1)": {
+            "total_credit_units": "3",
+            "total_dG_k1_pp_exact": 0.19173302471801426,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "2": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06391100823933808,
+              "1": 0.06391100823933808,
+              "2": 0.06391100823933808
+            },
+            "contributing_faults": {
+              "X8@t0": "1",
+              "X8@t1": "1",
+              "X8@t2": "1"
+            }
+          }
+        },
+        "sim_units": "2",
+        "stag_units": "3",
+        "increment_units": "1",
+        "increment_pp_unrounded": 0.06391100823933808,
+        "exact_ratio": "3/2",
+        "exact_ratio_float": 1.5,
+        "unit_k1_full_pp_unrounded": 0.06391100823933808
+      },
+      "N_arch=4": {
+        "cells": {
+          "(2,2)": {
+            "total_credit_units": "3",
+            "total_dG_k1_pp_exact": 0.19173302471801426,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "3": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06391100823933808,
+              "1": 0.06391100823933808,
+              "3": 0.06391100823933808
+            },
+            "contributing_faults": {
+              "X8@t0": "1",
+              "X8@t1": "1",
+              "X8@t3": "1"
+            }
+          },
+          "(2,3)": {
+            "total_credit_units": "4",
+            "total_dG_k1_pp_exact": 0.25564403295735233,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "2": "1",
+              "3": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06391100823933808,
+              "1": 0.06391100823933808,
+              "2": 0.06391100823933808,
+              "3": 0.06391100823933808
+            },
+            "contributing_faults": {
+              "X8@t0": "1",
+              "X8@t1": "1",
+              "X8@t2": "1",
+              "X8@t3": "1"
+            }
+          },
+          "(3,2)": {
+            "total_credit_units": "4",
+            "total_dG_k1_pp_exact": 0.25564403295735233,
+            "by_round_credit_units": {
+              "0": "1",
+              "1": "1",
+              "2": "1",
+              "3": "1"
+            },
+            "by_round_pp": {
+              "0": 0.06391100823933808,
+              "1": 0.06391100823933808,
+              "2": 0.06391100823933808,
+              "3": 0.06391100823933808
+            },
+            "contributing_faults": {
+              "X8@t0": "1",
+              "X8@t1": "1",
+              "X8@t2": "1",
+              "X8@t3": "1"
+            }
+          }
+        },
+        "sim_units": "3",
+        "stag_units": "4",
+        "increment_units": "1",
+        "increment_pp_unrounded": 0.06391100823933808,
+        "exact_ratio": "4/3",
+        "exact_ratio_float": 1.3333333333333333,
+        "unit_k1_full_pp_unrounded": 0.06391100823933808
+      }
+    }
+  },
+  "cert_E_k2_quantum": {
+    "Pen_d4_mid": {
+      "n_pool": 385,
+      "counts": [
+        1,
+        385,
+        73920
+      ],
+      "M_exact": "485512/332667",
+      "M_float": 1.4594534474414353,
+      "unit_k1_full_pp": 0.06858738815930399,
+      "unit_k2_full_pp": 6.86560442035075e-05,
+      "unit_k2_half_pp": 3.432802210175375e-05,
+      "unit_k2_quarter_pp": 1.7164011050876875e-05,
+      "unit_k2_atomic_eighth_pp": 8.582005525438438e-06,
+      "note": "For a 2-erasure pair (4 erasure states averaged with weight 1/4) and tie credit 1/2, the smallest nonzero single-configuration increment is (1/8) * 100 * odds^2 / M. A full-configuration flip (net +1.0 averaged across the 4 erasure states, e.g. +0.5 on 2 states or +1.0 on 1 state * 4? Wait: +1.0 averaged = +4 raw credit points across 4 states) equals 1.0 * 100 * odds^2 / M."
+    },
+    "AB_2scar": {
+      "n_pool": 460,
+      "counts": [
+        1,
+        460,
+        105570
+      ],
+      "M_exact": "57893/36963",
+      "M_float": 1.566241917593269,
+      "unit_k1_full_pp": 0.06391100823933808,
+      "unit_k2_full_pp": 6.397498322256065e-05,
+      "unit_k2_half_pp": 3.198749161128033e-05,
+      "unit_k2_quarter_pp": 1.5993745805640164e-05,
+      "unit_k2_atomic_eighth_pp": 7.996872902820082e-06,
+      "note": "For a 2-erasure pair (4 erasure states averaged with weight 1/4) and tie credit 1/2, the smallest nonzero single-configuration increment is (1/8) * 100 * odds^2 / M. A full-configuration flip (net +1.0 averaged across the 4 erasure states, e.g. +0.5 on 2 states or +1.0 on 1 state * 4? Wait: +1.0 averaged = +4 raw credit points across 4 states) equals 1.0 * 100 * odds^2 / M."
+    }
+  },
+  "cert_G_ab_touch_exploratory": {
+    "label": "Exploratory follow-up (outside frozen predictions)",
+    "unit_k2_full_pp": 6.397498322256065e-05,
+    "four_units_pp": 0.0002558999328902426,
+    "seams": {
+      "N_arch=3": {
+        "(1,1)": {
+          "totals": {
+            "nonzero": 154,
+            "pos": 80,
+            "neg": 74,
+            "net_units": 4.0,
+            "net_pp": 0.000256,
+            "pos_units": 75.0,
+            "neg_units": -71.0
+          },
+          "top_spatial_classes": [
+            [
+              "X3(Z2) + X11(Z6)",
+              {
+                "cnt": 8,
+                "pos": 8,
+                "neg": 0,
+                "net_units": 8.0,
+                "net_pp": 0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X11@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X12(Z5,Z6)",
+              {
+                "cnt": 8,
+                "pos": 0,
+                "neg": 8,
+                "net_units": -8.0,
+                "net_pp": -0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X12@t0(Z5,Z6) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X13(Z6)",
+              {
+                "cnt": 8,
+                "pos": 8,
+                "neg": 0,
+                "net_units": 8.0,
+                "net_pp": 0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X13@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X20(Z5,Z10)",
+              {
+                "cnt": 8,
+                "pos": 0,
+                "neg": 8,
+                "net_units": -8.0,
+                "net_pp": -0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X20@t0(Z5,Z10) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X24(Z10)",
+              {
+                "cnt": 8,
+                "pos": 8,
+                "neg": 0,
+                "net_units": 8.0,
+                "net_pp": 0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X24@t0(Z10) -> +1.0000"
+              }
+            ],
+            [
+              "X5(Z2,Z3) + X9(Z3,Z5)",
+              {
+                "cnt": 8,
+                "pos": 0,
+                "neg": 8,
+                "net_units": -8.0,
+                "net_pp": -0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X5@t0(Z2,Z3) + X9@t0(Z3,Z5) -> -1.0000"
+              }
+            ],
+            [
+              "X7(Z2,Z4) + X10(Z4,Z5)",
+              {
+                "cnt": 8,
+                "pos": 0,
+                "neg": 8,
+                "net_units": -8.0,
+                "net_pp": -0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X7@t0(Z2,Z4) + X10@t0(Z4,Z5) -> -1.0000"
+              }
+            ],
+            [
+              "X8(Z4) + X9(Z3,Z5)",
+              {
+                "cnt": 8,
+                "pos": 8,
+                "neg": 0,
+                "net_units": 8.0,
+                "net_pp": 0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X8@t0(Z4) + X9@t0(Z3,Z5) -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + X11(Z6)",
+              {
+                "cnt": 8,
+                "pos": 8,
+                "neg": 0,
+                "net_units": 8.0,
+                "net_pp": 0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X9@t0(Z3,Z5) + X11@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + X12(Z5,Z6)",
+              {
+                "cnt": 8,
+                "pos": 0,
+                "neg": 8,
+                "net_units": -8.0,
+                "net_pp": -0.000512,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X9@t0(Z3,Z5) + X12@t0(Z5,Z6) -> -1.0000"
+              }
+            ]
+          ]
+        },
+        "(1,2)": {
+          "totals": {
+            "nonzero": 159,
+            "pos": 84,
+            "neg": 75,
+            "net_units": 8.0,
+            "net_pp": 0.000512,
+            "pos_units": 79.5,
+            "neg_units": -71.5
+          },
+          "top_spatial_classes": [
+            [
+              "X3(Z2) + X11(Z6)",
+              {
+                "cnt": 9,
+                "pos": 9,
+                "neg": 0,
+                "net_units": 9.0,
+                "net_pp": 0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X11@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X12(Z5,Z6)",
+              {
+                "cnt": 9,
+                "pos": 0,
+                "neg": 9,
+                "net_units": -9.0,
+                "net_pp": -0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X12@t0(Z5,Z6) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X13(Z6)",
+              {
+                "cnt": 9,
+                "pos": 9,
+                "neg": 0,
+                "net_units": 9.0,
+                "net_pp": 0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X13@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X20(Z5,Z10)",
+              {
+                "cnt": 9,
+                "pos": 0,
+                "neg": 9,
+                "net_units": -9.0,
+                "net_pp": -0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X20@t0(Z5,Z10) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X24(Z10)",
+              {
+                "cnt": 9,
+                "pos": 9,
+                "neg": 0,
+                "net_units": 9.0,
+                "net_pp": 0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t0(Z2) + X24@t0(Z10) -> +1.0000"
+              }
+            ],
+            [
+              "X5(Z2,Z3) + X9(Z3,Z5)",
+              {
+                "cnt": 9,
+                "pos": 0,
+                "neg": 9,
+                "net_units": -9.0,
+                "net_pp": -0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X5@t0(Z2,Z3) + X9@t0(Z3,Z5) -> -1.0000"
+              }
+            ],
+            [
+              "X7(Z2,Z4) + X10(Z4,Z5)",
+              {
+                "cnt": 9,
+                "pos": 0,
+                "neg": 9,
+                "net_units": -9.0,
+                "net_pp": -0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X7@t0(Z2,Z4) + X10@t0(Z4,Z5) -> -1.0000"
+              }
+            ],
+            [
+              "X8(Z4) + X9(Z3,Z5)",
+              {
+                "cnt": 9,
+                "pos": 9,
+                "neg": 0,
+                "net_units": 9.0,
+                "net_pp": 0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X8@t0(Z4) + X9@t0(Z3,Z5) -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + X11(Z6)",
+              {
+                "cnt": 9,
+                "pos": 9,
+                "neg": 0,
+                "net_units": 9.0,
+                "net_pp": 0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X9@t0(Z3,Z5) + X11@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + X12(Z5,Z6)",
+              {
+                "cnt": 9,
+                "pos": 0,
+                "neg": 9,
+                "net_units": -9.0,
+                "net_pp": -0.000576,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X9@t0(Z3,Z5) + X12@t0(Z5,Z6) -> -1.0000"
+              }
+            ]
+          ]
+        },
+        "step_stag_minus_sim": {
+          "totals": {
+            "nonzero": 36,
+            "pos": 20,
+            "neg": 16,
+            "net_units": 4.0,
+            "net_pp": 0.000256
+          },
+          "top_spatial_classes": [
+            [
+              "X3(Z2) + MZ6",
+              {
+                "cnt": 2,
+                "net_units": 2.0,
+                "net_pp": 0.000128,
+                "rounds": {
+                  "(1,0)": 1,
+                  "(1,1)": 1
+                },
+                "sample": "X3@t1(Z2) + MZ6@t0 -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + MZ2",
+              {
+                "cnt": 2,
+                "net_units": 2.0,
+                "net_pp": 0.000128,
+                "rounds": {
+                  "(1,0)": 1,
+                  "(1,1)": 1
+                },
+                "sample": "X9@t1(Z3,Z5) + MZ2@t0 -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + MZ6",
+              {
+                "cnt": 2,
+                "net_units": 2.0,
+                "net_pp": 0.000128,
+                "rounds": {
+                  "(1,0)": 1,
+                  "(1,1)": 1
+                },
+                "sample": "X9@t1(Z3,Z5) + MZ6@t0 -> +1.0000"
+              }
+            ],
+            [
+              "X0(Z0) + X3(Z2)",
+              {
+                "cnt": 1,
+                "net_units": 1.0,
+                "net_pp": 6.4e-05,
+                "rounds": {
+                  "(0,1)": 1
+                },
+                "sample": "X0@t0(Z0) + X3@t1(Z2) -> +1.0000"
+              }
+            ],
+            [
+              "X1(Z0) + X3(Z2)",
+              {
+                "cnt": 1,
+                "net_units": 1.0,
+                "net_pp": 6.4e-05,
+                "rounds": {
+                  "(0,1)": 1
+                },
+                "sample": "X1@t0(Z0) + X3@t1(Z2) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X11(Z6)",
+              {
+                "cnt": 1,
+                "net_units": 1.0,
+                "net_pp": 6.4e-05,
+                "rounds": {
+                  "(1,1)": 1
+                },
+                "sample": "X3@t1(Z2) + X11@t1(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X12(Z5,Z6)",
+              {
+                "cnt": 1,
+                "net_units": -1.0,
+                "net_pp": -6.4e-05,
+                "rounds": {
+                  "(1,1)": 1
+                },
+                "sample": "X3@t1(Z2) + X12@t1(Z5,Z6) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X13(Z6)",
+              {
+                "cnt": 1,
+                "net_units": 1.0,
+                "net_pp": 6.4e-05,
+                "rounds": {
+                  "(1,1)": 1
+                },
+                "sample": "X3@t1(Z2) + X13@t1(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X20(Z5,Z10)",
+              {
+                "cnt": 1,
+                "net_units": -1.0,
+                "net_pp": -6.4e-05,
+                "rounds": {
+                  "(1,1)": 1
+                },
+                "sample": "X3@t1(Z2) + X20@t1(Z5,Z10) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X24(Z10)",
+              {
+                "cnt": 1,
+                "net_units": 1.0,
+                "net_pp": 6.4e-05,
+                "rounds": {
+                  "(1,1)": 1
+                },
+                "sample": "X3@t1(Z2) + X24@t1(Z10) -> +1.0000"
+              }
+            ]
+          ]
+        }
+      },
+      "N_arch=4": {
+        "(2,2)": {
+          "totals": {
+            "nonzero": 284,
+            "pos": 149,
+            "neg": 135,
+            "net_units": 12.0,
+            "net_pp": 0.000768,
+            "pos_units": 141.0,
+            "neg_units": -129.0
+          },
+          "top_spatial_classes": [
+            [
+              "X3(Z2) + X11(Z6)",
+              {
+                "cnt": 15,
+                "pos": 15,
+                "neg": 0,
+                "net_units": 15.0,
+                "net_pp": 0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X11@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X12(Z5,Z6)",
+              {
+                "cnt": 15,
+                "pos": 0,
+                "neg": 15,
+                "net_units": -15.0,
+                "net_pp": -0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X12@t0(Z5,Z6) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X13(Z6)",
+              {
+                "cnt": 15,
+                "pos": 15,
+                "neg": 0,
+                "net_units": 15.0,
+                "net_pp": 0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X13@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X20(Z5,Z10)",
+              {
+                "cnt": 15,
+                "pos": 0,
+                "neg": 15,
+                "net_units": -15.0,
+                "net_pp": -0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X20@t0(Z5,Z10) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X24(Z10)",
+              {
+                "cnt": 15,
+                "pos": 15,
+                "neg": 0,
+                "net_units": 15.0,
+                "net_pp": 0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X24@t0(Z10) -> +1.0000"
+              }
+            ],
+            [
+              "X5(Z2,Z3) + X9(Z3,Z5)",
+              {
+                "cnt": 15,
+                "pos": 0,
+                "neg": 15,
+                "net_units": -15.0,
+                "net_pp": -0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X5@t0(Z2,Z3) + X9@t0(Z3,Z5) -> -1.0000"
+              }
+            ],
+            [
+              "X7(Z2,Z4) + X10(Z4,Z5)",
+              {
+                "cnt": 15,
+                "pos": 0,
+                "neg": 15,
+                "net_units": -15.0,
+                "net_pp": -0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X7@t0(Z2,Z4) + X10@t0(Z4,Z5) -> -1.0000"
+              }
+            ],
+            [
+              "X8(Z4) + X9(Z3,Z5)",
+              {
+                "cnt": 15,
+                "pos": 15,
+                "neg": 0,
+                "net_units": 15.0,
+                "net_pp": 0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X8@t0(Z4) + X9@t0(Z3,Z5) -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + X11(Z6)",
+              {
+                "cnt": 15,
+                "pos": 15,
+                "neg": 0,
+                "net_units": 15.0,
+                "net_pp": 0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X9@t0(Z3,Z5) + X11@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + X12(Z5,Z6)",
+              {
+                "cnt": 15,
+                "pos": 0,
+                "neg": 15,
+                "net_units": -15.0,
+                "net_pp": -0.00096,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X9@t0(Z3,Z5) + X12@t0(Z5,Z6) -> -1.0000"
+              }
+            ]
+          ]
+        },
+        "(2,3)": {
+          "totals": {
+            "nonzero": 295,
+            "pos": 156,
+            "neg": 139,
+            "net_units": 16.0,
+            "net_pp": 0.001024,
+            "pos_units": 148.0,
+            "neg_units": -132.0
+          },
+          "top_spatial_classes": [
+            [
+              "X3(Z2) + X11(Z6)",
+              {
+                "cnt": 16,
+                "pos": 16,
+                "neg": 0,
+                "net_units": 16.0,
+                "net_pp": 0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X11@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X12(Z5,Z6)",
+              {
+                "cnt": 16,
+                "pos": 0,
+                "neg": 16,
+                "net_units": -16.0,
+                "net_pp": -0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X12@t0(Z5,Z6) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X13(Z6)",
+              {
+                "cnt": 16,
+                "pos": 16,
+                "neg": 0,
+                "net_units": 16.0,
+                "net_pp": 0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X13@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X20(Z5,Z10)",
+              {
+                "cnt": 16,
+                "pos": 0,
+                "neg": 16,
+                "net_units": -16.0,
+                "net_pp": -0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X20@t0(Z5,Z10) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X24(Z10)",
+              {
+                "cnt": 16,
+                "pos": 16,
+                "neg": 0,
+                "net_units": 16.0,
+                "net_pp": 0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X3@t0(Z2) + X24@t0(Z10) -> +1.0000"
+              }
+            ],
+            [
+              "X5(Z2,Z3) + X9(Z3,Z5)",
+              {
+                "cnt": 16,
+                "pos": 0,
+                "neg": 16,
+                "net_units": -16.0,
+                "net_pp": -0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X5@t0(Z2,Z3) + X9@t0(Z3,Z5) -> -1.0000"
+              }
+            ],
+            [
+              "X7(Z2,Z4) + X10(Z4,Z5)",
+              {
+                "cnt": 16,
+                "pos": 0,
+                "neg": 16,
+                "net_units": -16.0,
+                "net_pp": -0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X7@t0(Z2,Z4) + X10@t0(Z4,Z5) -> -1.0000"
+              }
+            ],
+            [
+              "X8(Z4) + X9(Z3,Z5)",
+              {
+                "cnt": 16,
+                "pos": 16,
+                "neg": 0,
+                "net_units": 16.0,
+                "net_pp": 0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X8@t0(Z4) + X9@t0(Z3,Z5) -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + X11(Z6)",
+              {
+                "cnt": 16,
+                "pos": 16,
+                "neg": 0,
+                "net_units": 16.0,
+                "net_pp": 0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X9@t0(Z3,Z5) + X11@t0(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + X12(Z5,Z6)",
+              {
+                "cnt": 16,
+                "pos": 0,
+                "neg": 16,
+                "net_units": -16.0,
+                "net_pp": -0.001024,
+                "rounds": {
+                  "(0,0)": 1,
+                  "(0,1)": 1,
+                  "(0,2)": 1,
+                  "(0,3)": 1,
+                  "(1,0)": 1,
+                  "(1,1)": 1,
+                  "(1,2)": 1,
+                  "(1,3)": 1,
+                  "(2,0)": 1,
+                  "(2,1)": 1,
+                  "(2,2)": 1,
+                  "(2,3)": 1,
+                  "(3,0)": 1,
+                  "(3,1)": 1,
+                  "(3,2)": 1,
+                  "(3,3)": 1
+                },
+                "sample": "X9@t0(Z3,Z5) + X12@t0(Z5,Z6) -> -1.0000"
+              }
+            ]
+          ]
+        },
+        "step_stag_minus_sim": {
+          "totals": {
+            "nonzero": 30,
+            "pos": 17,
+            "neg": 13,
+            "net_units": 4.0,
+            "net_pp": 0.000256
+          },
+          "top_spatial_classes": [
+            [
+              "X3(Z2) + MZ6",
+              {
+                "cnt": 2,
+                "net_units": 2.0,
+                "net_pp": 0.000128,
+                "rounds": {
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X3@t2(Z2) + MZ6@t1 -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + MZ2",
+              {
+                "cnt": 2,
+                "net_units": 2.0,
+                "net_pp": 0.000128,
+                "rounds": {
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X9@t2(Z3,Z5) + MZ2@t1 -> +1.0000"
+              }
+            ],
+            [
+              "X9(Z3,Z5) + MZ6",
+              {
+                "cnt": 2,
+                "net_units": 2.0,
+                "net_pp": 0.000128,
+                "rounds": {
+                  "(2,1)": 1,
+                  "(2,2)": 1
+                },
+                "sample": "X9@t2(Z3,Z5) + MZ6@t1 -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X11(Z6)",
+              {
+                "cnt": 1,
+                "net_units": 1.0,
+                "net_pp": 6.4e-05,
+                "rounds": {
+                  "(2,2)": 1
+                },
+                "sample": "X3@t2(Z2) + X11@t2(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X12(Z5,Z6)",
+              {
+                "cnt": 1,
+                "net_units": -1.0,
+                "net_pp": -6.4e-05,
+                "rounds": {
+                  "(2,2)": 1
+                },
+                "sample": "X3@t2(Z2) + X12@t2(Z5,Z6) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X13(Z6)",
+              {
+                "cnt": 1,
+                "net_units": 1.0,
+                "net_pp": 6.4e-05,
+                "rounds": {
+                  "(2,2)": 1
+                },
+                "sample": "X3@t2(Z2) + X13@t2(Z6) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X20(Z5,Z10)",
+              {
+                "cnt": 1,
+                "net_units": -1.0,
+                "net_pp": -6.4e-05,
+                "rounds": {
+                  "(2,2)": 1
+                },
+                "sample": "X3@t2(Z2) + X20@t2(Z5,Z10) -> -1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + X24(Z10)",
+              {
+                "cnt": 1,
+                "net_units": 1.0,
+                "net_pp": 6.4e-05,
+                "rounds": {
+                  "(2,2)": 1
+                },
+                "sample": "X3@t2(Z2) + X24@t2(Z10) -> +1.0000"
+              }
+            ],
+            [
+              "X3(Z2) + MZ5",
+              {
+                "cnt": 1,
+                "net_units": -1.0,
+                "net_pp": -6.4e-05,
+                "rounds": {
+                  "(2,2)": 1
+                },
+                "sample": "X3@t2(Z2) + MZ5@t2 -> -1.0000"
+              }
+            ],
+            [
+              "X5(Z2,Z3) + X9(Z3,Z5)",
+              {
+                "cnt": 1,
+                "net_units": -1.0,
+                "net_pp": -6.4e-05,
+                "rounds": {
+                  "(2,2)": 1
+                },
+                "sample": "X5@t2(Z2,Z3) + X9@t2(Z3,Z5) -> -1.0000"
+              }
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "cert_H_pen_coll_mirror_break": {
+    "q4": {
+      "qubit": 4,
+      "r1_z_faces": [
+        {
+          "face": "Z3",
+          "weight": 4,
+          "qubits": [
+            3,
+            4,
+            7,
+            10
+          ],
+          "z_boundary_edges": [
+            7
+          ],
+          "x_boundary_edges": [],
+          "n_z_boundary_edges": 1,
+          "n_x_boundary_edges": 0,
+          "neighbor_z_faces": [
+            "Z4",
+            "Z5",
+            "Z8"
+          ],
+          "neighbor_z_weights": [
+            4,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "face": "Z5",
+          "weight": 4,
+          "qubits": [
+            4,
+            5,
+            11,
+            13
+          ],
+          "z_boundary_edges": [],
+          "x_boundary_edges": [],
+          "n_z_boundary_edges": 0,
+          "n_x_boundary_edges": 0,
+          "neighbor_z_faces": [
+            "Z3",
+            "Z6",
+            "Z8",
+            "Z9"
+          ],
+          "neighbor_z_weights": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        }
+      ],
+      "r1_x_checks": [
+        {
+          "check": "X1",
+          "weight": 4,
+          "qubits": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "check": "X3",
+          "weight": 3,
+          "qubits": [
+            4,
+            10,
+            11
+          ]
+        }
+      ],
+      "r1_z_weights_sorted": [
+        4,
+        4
+      ],
+      "r1_x_weights_sorted": [
+        3,
+        4
+      ],
+      "r1_z_bnd_counts_sorted": [
+        0,
+        1
+      ],
+      "r2_z_count": 4,
+      "r2_z_faces": [
+        {
+          "face": "Z4",
+          "weight": 4,
+          "qubits": [
+            3,
+            6,
+            8,
+            17
+          ],
+          "z_boundary_edges": [],
+          "x_boundary_edges": [],
+          "n_z_boundary_edges": 0,
+          "n_x_boundary_edges": 0,
+          "neighbor_z_faces": [
+            "Z3",
+            "Z6",
+            "Z7",
+            "Z10"
+          ],
+          "neighbor_z_weights": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "face": "Z6",
+          "weight": 4,
+          "qubits": [
+            5,
+            6,
+            14,
+            18
+          ],
+          "z_boundary_edges": [
+            18
+          ],
+          "x_boundary_edges": [],
+          "n_z_boundary_edges": 1,
+          "n_x_boundary_edges": 0,
+          "neighbor_z_faces": [
+            "Z4",
+            "Z5",
+            "Z9"
+          ],
+          "neighbor_z_weights": [
+            4,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "face": "Z8",
+          "weight": 4,
+          "qubits": [
+            10,
+            11,
+            12,
+            15
+          ],
+          "z_boundary_edges": [
+            12
+          ],
+          "x_boundary_edges": [
+            12,
+            15
+          ],
+          "n_z_boundary_edges": 1,
+          "n_x_boundary_edges": 2,
+          "neighbor_z_faces": [
+            "Z0",
+            "Z3",
+            "Z5"
+          ],
+          "neighbor_z_weights": [
+            2,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "face": "Z9",
+          "weight": 4,
+          "qubits": [
+            13,
+            14,
+            16,
+            21
+          ],
+          "z_boundary_edges": [
+            21
+          ],
+          "x_boundary_edges": [
+            16,
+            21
+          ],
+          "n_z_boundary_edges": 1,
+          "n_x_boundary_edges": 2,
+          "neighbor_z_faces": [
+            "Z1",
+            "Z5",
+            "Z6"
+          ],
+          "neighbor_z_weights": [
+            2,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "r2_z_weights_sorted": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "r2_z_bnd_counts_sorted": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "r2_z_x_bnd_counts_sorted": [
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    "q5": {
+      "qubit": 5,
+      "r1_z_faces": [
+        {
+          "face": "Z5",
+          "weight": 4,
+          "qubits": [
+            4,
+            5,
+            11,
+            13
+          ],
+          "z_boundary_edges": [],
+          "x_boundary_edges": [],
+          "n_z_boundary_edges": 0,
+          "n_x_boundary_edges": 0,
+          "neighbor_z_faces": [
+            "Z3",
+            "Z6",
+            "Z8",
+            "Z9"
+          ],
+          "neighbor_z_weights": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            1,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "face": "Z6",
+          "weight": 4,
+          "qubits": [
+            5,
+            6,
+            14,
+            18
+          ],
+          "z_boundary_edges": [
+            18
+          ],
+          "x_boundary_edges": [],
+          "n_z_boundary_edges": 1,
+          "n_x_boundary_edges": 0,
+          "neighbor_z_faces": [
+            "Z4",
+            "Z5",
+            "Z9"
+          ],
+          "neighbor_z_weights": [
+            4,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "r1_x_checks": [
+        {
+          "check": "X1",
+          "weight": 4,
+          "qubits": [
+            3,
+            4,
+            5,
+            6
+          ]
+        },
+        {
+          "check": "X5",
+          "weight": 3,
+          "qubits": [
+            5,
+            13,
+            14
+          ]
+        }
+      ],
+      "r1_z_weights_sorted": [
+        4,
+        4
+      ],
+      "r1_x_weights_sorted": [
+        3,
+        4
+      ],
+      "r1_z_bnd_counts_sorted": [
+        0,
+        1
+      ],
+      "r2_z_count": 4,
+      "r2_z_faces": [
+        {
+          "face": "Z3",
+          "weight": 4,
+          "qubits": [
+            3,
+            4,
+            7,
+            10
+          ],
+          "z_boundary_edges": [
+            7
+          ],
+          "x_boundary_edges": [],
+          "n_z_boundary_edges": 1,
+          "n_x_boundary_edges": 0,
+          "neighbor_z_faces": [
+            "Z4",
+            "Z5",
+            "Z8"
+          ],
+          "neighbor_z_weights": [
+            4,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "face": "Z4",
+          "weight": 4,
+          "qubits": [
+            3,
+            6,
+            8,
+            17
+          ],
+          "z_boundary_edges": [],
+          "x_boundary_edges": [],
+          "n_z_boundary_edges": 0,
+          "n_x_boundary_edges": 0,
+          "neighbor_z_faces": [
+            "Z3",
+            "Z6",
+            "Z7",
+            "Z10"
+          ],
+          "neighbor_z_weights": [
+            4,
+            4,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            1,
+            1,
+            1
+          ]
+        },
+        {
+          "face": "Z8",
+          "weight": 4,
+          "qubits": [
+            10,
+            11,
+            12,
+            15
+          ],
+          "z_boundary_edges": [
+            12
+          ],
+          "x_boundary_edges": [
+            12,
+            15
+          ],
+          "n_z_boundary_edges": 1,
+          "n_x_boundary_edges": 2,
+          "neighbor_z_faces": [
+            "Z0",
+            "Z3",
+            "Z5"
+          ],
+          "neighbor_z_weights": [
+            2,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "face": "Z9",
+          "weight": 4,
+          "qubits": [
+            13,
+            14,
+            16,
+            21
+          ],
+          "z_boundary_edges": [
+            21
+          ],
+          "x_boundary_edges": [
+            16,
+            21
+          ],
+          "n_z_boundary_edges": 1,
+          "n_x_boundary_edges": 2,
+          "neighbor_z_faces": [
+            "Z1",
+            "Z5",
+            "Z6"
+          ],
+          "neighbor_z_weights": [
+            2,
+            4,
+            4
+          ],
+          "neighbor_z_bnd_counts": [
+            0,
+            0,
+            1
+          ]
+        }
+      ],
+      "r2_z_weights_sorted": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "r2_z_bnd_counts_sorted": [
+        0,
+        1,
+        1,
+        1
+      ],
+      "r2_z_x_bnd_counts_sorted": [
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    "comparison": {
+      "shared_face": {
+        "face": "Z5",
+        "weight": 4,
+        "qubits": [
+          4,
+          5,
+          11,
+          13
+        ],
+        "z_boundary_edges": [],
+        "x_boundary_edges": [],
+        "n_z_boundary_edges": 0,
+        "n_x_boundary_edges": 0,
+        "neighbor_z_faces": [
+          "Z3",
+          "Z6",
+          "Z8",
+          "Z9"
+        ],
+        "neighbor_z_weights": [
+          4,
+          4,
+          4,
+          4
+        ],
+        "neighbor_z_bnd_counts": [
+          1,
+          1,
+          1,
+          1
+        ]
+      },
+      "q4_exit_Z3": {
+        "face": "Z3",
+        "weight": 4,
+        "qubits": [
+          3,
+          4,
+          7,
+          10
+        ],
+        "z_boundary_edges": [
+          7
+        ],
+        "x_boundary_edges": [],
+        "n_z_boundary_edges": 1,
+        "n_x_boundary_edges": 0,
+        "neighbor_z_faces": [
+          "Z4",
+          "Z5",
+          "Z8"
+        ],
+        "neighbor_z_weights": [
+          4,
+          4,
+          4
+        ],
+        "neighbor_z_bnd_counts": [
+          0,
+          0,
+          1
+        ]
+      },
+      "q5_exit_Z6": {
+        "face": "Z6",
+        "weight": 4,
+        "qubits": [
+          5,
+          6,
+          14,
+          18
+        ],
+        "z_boundary_edges": [
+          18
+        ],
+        "x_boundary_edges": [],
+        "n_z_boundary_edges": 1,
+        "n_x_boundary_edges": 0,
+        "neighbor_z_faces": [
+          "Z4",
+          "Z5",
+          "Z9"
+        ],
+        "neighbor_z_weights": [
+          4,
+          4,
+          4
+        ],
+        "neighbor_z_bnd_counts": [
+          0,
+          0,
+          1
+        ]
+      },
+      "r1_identical": true,
+      "r1_x_weights_diff": [
+        [
+          3,
+          4
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "r2_z_count_diff": [
+        4,
+        4
+      ],
+      "r2_z_bnd_diff": [
+        [
+          0,
+          1,
+          1,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1
+        ]
+      ],
+      "r2_z_x_bnd_diff": [
+        [
+          0,
+          0,
+          2,
+          2
+        ],
+        [
+          0,
+          0,
+          2,
+          2
+        ]
+      ]
+    }
+  },
+  "elapsed_seconds": 73.01
+}
