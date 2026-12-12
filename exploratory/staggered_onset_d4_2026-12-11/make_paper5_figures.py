@@ -482,13 +482,13 @@ def make_fig4():
     ax2.axvline(1.5, color="#CCCCCC", lw=1.1, ls="--")
     ax2.set_xticks(x2)
     ax2.set_xticklabels(cats2, fontsize=8.5)
-    ax2.set_ylabel("Order Asymmetry  Δ_arrow (pp)")
+    ax2.set_ylabel("Order Asymmetry  Δ_order (pp)")
     ax2.set_ylim(-0.000135, 0.000365)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
     ax2.grid(axis="y", ls=":", alpha=0.45)
     ax2.legend(loc="upper left", ncol=4, frameon=True, facecolor="white", edgecolor="#DDDDDD", fontsize=7.9)
-    ax2.set_title("(b) Two-Fault Order Asymmetry Δ_arrow (Fine Scale: AB_touch Locks at +0.000128 pp; ±1 u₂ Residual at 3|4)", pad=8)
+    ax2.set_title("(b) Two-Fault Order Asymmetry Δ_order (Fine Scale: AB_touch Locks at +0.000128 pp; ±1 u₂ Residual at 3|4)", pad=8)
 
     fig.suptitle("Figure 4: Moving-Seam Control — Fixed Scars, Shifting Compression Boundary",
                  fontsize=12, fontweight="bold", y=0.97)

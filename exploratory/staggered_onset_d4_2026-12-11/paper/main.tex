@@ -1,0 +1,350 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\title{\textbf{Moving the Pencil Line: Erasure Timing and Memory Compression in Aperiodic Surface Codes}}
+\author{K.~T.~Niedzwiecki \\ \small Independent Researcher, South Australia \\ \small \texttt{niedzkatie@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a bounded surface-code decoder compresses earlier syndrome rounds into a single boundary parity while keeping recent rounds individually resolved, it draws a pencil line between archive and present. Holding a fixed five-round physical history on distance-$d=(4,4)$ Ammann--Beenker and Penrose surface-code patches and varying both the relative onset times $(t_A, t_B)$ of two X-sector erasures and the position of the compression seam itself, we show that this archive/live boundary acts as a selective filter. Inside the compressed archive, staggering two colliding erasures across distinct rounds amplifies single-fault ($k=1$) archive gain by an exact rational counting law, $N_{\mathrm{arch}}/(N_{\mathrm{arch}}-1)$---verified independently of floating-point rounding as $3/2$ at archive depth $N_{\mathrm{arch}}=3$ and $4/3$ at $N_{\mathrm{arch}}=4$ on both tilings---while aggregate order asymmetry vanishes through an active configuration-level cancellation (a ``quiet zero''). Crossing the seam shuts off the $k=1$ collision excess to exact zero and switches on fine-scale two-fault ($k=2$) order asymmetry across all four tested pairs, including a nominally symmetric Penrose collision pair whose mirror symmetry holds at Ring~1 and breaks at Ring~2 (Weisfeiler--Lehman step~1) between a $5$-valent star vertex and a $4$-valent vertex. Shifting only the decoder's seam earlier ($1\mid 2$) or later ($3\mid 4$) on the exact same five-round histories confirms that the $k=1$ cliff and exact $4/3$ law follow the pencil line cleanly, while revealing depth-dependent and seam-adjacency boundary effects in the $k=2$ sector. All pre-registered protocols, results, exact rational certificates, and $456$ brute-force full-table spot checks ($0$ mismatches, maximum posterior discrepancy $1.11\times 10^{-16}$) are archived in the public repository.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Fault-tolerant quantum memories rely on continuous syndrome extraction, yet practical streaming decoders cannot retain an unbounded record of past measurements \cite{skoric2023}. Compressing older rounds into a boundary summary while keeping a short live window resolves the memory bottleneck, but it introduces a sharp structural partition in time: a movable pencil line separating archived history from the live present.
+
+In our preceding studies of distance-$d=(4,4)$ surface codes supported on finite aperiodic Ammann--Beenker and Penrose patches \cite{niedzwiecki_static_d4,niedzwiecki_two_zeros}, we established that single-erasure memory recovery closes cleanly at two Z-face rings, that simultaneous same-species erasures on a shared weight-$4$ logical bridge produce roughly $+0.18$~percentage points (pp) of excess archive gain on both tilings, and that an unknown shared onset time couples otherwise independent sectors through a timing beacon. Here we note the architectural distinction between periodic or hyperbolic tiling codes \cite{li2023} and the finite aperiodic surface-code patches studied here, where boundary conditions and local vertex-degree irregularities directly shape erasure recovery \cite{stace2009,delfosse2020,batle2026}.
+
+This paper takes the next step from static simultaneous erasures to staggered onset times $(t_A \neq t_B)$ and a movable compression seam. Specifically, we ask three questions on the exact same $d=(4,4)$ patches and untouched bounded decoder:
+\begin{enumerate}
+    \item When two erasures arrive on different rounds inside the compressed archive, how does staggering alter the archive's advantage over a thin boundary-summary decoder, and does order ($A$-before-$B$ vs.\ $B$-before-$A$) matter?
+    \item What changes when one erasure sits in the archive and the other in the live window?
+    \item If we hold the two erasures fixed on the exact same rounds and move only the decoder's compression seam---the pencil line between archive and live---do the single-fault cliff and the two-fault order asymmetry move with it?
+\end{enumerate}
+
+Three results organize the paper. First, the archive/live boundary acts as a \emph{selective filter}: inside the archive, staggering colliding erasures removes a single blind round and amplifies the $k=1$ channel by the exact rational factor $N_{\mathrm{arch}}/(N_{\mathrm{arch}}-1)$ ($3/2$ at depth $3$, $4/3$ at depth $4$), while order asymmetry cancels to an aggregate quiet zero. Crossing the seam extinguishes the $k=1$ collision excess to exact zero and turns on $k=2$ order asymmetry. Second, on our nominally symmetric Penrose collision pair, the aperiodic floor stops being a mirror at Ring~2: the two sites are indistinguishable at Ring~1 and diverge at Weisfeiler--Lehman step~1 between a $5$-valent Penrose star vertex and a $4$-valent vertex. Third, moving the pencil line while holding the physical histories fixed confirms that the $k=1$ cliff and exact $4/3$ counting law follow the seam on both tilings, while exposing two informative $k=2$ boundary subtleties (minimum archive depth on Penrose and single-unit seam-adjacency residuals at depth $4$).
+
+\section{Experimental Design, Verification Ledger, and Scope}
+\label{sec:methods}
+
+All experiments were pre-registered by committing frozen protocol files to branch \texttt{experiment/staggered-onset-d4-2026-12-11} of the \texttt{geometric-impedance} repository prior to scoring. We evaluate four $d=(4,4)$ site pairs across two aperiodic patches:
+\begin{itemize}
+    \item \texttt{Pen\_d4\_mid} ($n=26$ data qubits, $12$ X-checks, $13$ Z-checks): colliding pair \texttt{Pen\_coll} $(q_4, q_5)$ and lightcone-touching pair \texttt{Pen\_touch} $(q_3, q_9)$.
+    \item \texttt{AB\_2scar} ($n=31$ data qubits, $15$ X-checks, $15$ Z-checks): colliding pair \texttt{AB\_coll2} $(q_{10}, q_{12})$ and lightcone-touching pair \texttt{AB\_touch} $(q_5, q_{12})$.
+\end{itemize}
+Figure~\ref{fig:pencil} shows the five-round physical window, the three vertically aligned seam positions, and the four site pairs on their actual patch geometries.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_pencil_line.png}
+    \caption{\textbf{The movable pencil line and four $d=(4,4)$ aperiodic site pairs.} Top: the fixed five-round physical window $t \in \{0,1,2,3,4\}$ under three archive/live seam placements: Seam $1\mid 2$ ($N_{\mathrm{arch}}=2$), baseline Seam $2\mid 3$ ($N_{\mathrm{arch}}=3$), and Seam $3\mid 4$ ($N_{\mathrm{arch}}=4$). Only the \texttt{thin} decoder's boundary-parity compression changes; the physical histories and full-history \texttt{thick} decoder remain identical. Bottom: the four tested edge pairs on \texttt{Pen\_d4\_mid} ($n=26$) and \texttt{AB\_2scar} ($n=31$), with site $A$ in crimson and site $B$ in teal.}
+    \label{fig:pencil}
+\end{figure}
+
+\subsection{Protocol/Result Commit Ledger and Spot-Check Accounting}
+
+Table~\ref{tab:ledger} records every pre-registered protocol commit, result commit, and brute-force full-table verification check across the study. Every spot check compares the fast prefiltered or pre-aggregated decoder directly against an independent brute-force scan (\texttt{fullscan=True}) over the entire $w_{\mathrm{dec}} \le 3$ syndrome table (and in the moving-seam sweep, additionally against a fresh \texttt{code.simulate} call). Across all $456$ reported spot checks, there are $0$ mismatches and a maximum posterior discrepancy of $1.11 \times 10^{-16}$. The $456$ checks correspond to $456$ distinct $(\text{patch}, \text{seam}, \text{erasure family}, \text{onset pair}, \text{arm})$ queries; because deterministic stride sampling ($\text{cid} \in \{25013, 50026\}$ on \texttt{Pen\_d4\_mid}; $\{25013, 50026, 75039, 100052\}$ on \texttt{AB\_2scar}) is reused across runs, the same $2$ (Penrose) or $4$ (Ammann--Beenker) ordinary-fault configurations per erasure family are revisited across seams and onset combinations.
+
+\begin{table}[t]
+\centering
+\caption{Complete pre-registered protocol/result commit ledger on branch \texttt{experiment/staggered-onset-d4-2026-12-11}.}
+\label{tab:ledger}
+\small
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Experiment & Frozen Protocol & Result Commit & Spot Checks & Mismatches & Max $|\Delta p_0|$ \\
+\midrule
+Initial staggering (D1--D3) & \texttt{93a39aa} & \texttt{f6097b0} & 44 & 0 & $0.0$ \\
+Within-archive forensic addendum & --- & \texttt{5065dcd} & 12 & 0 & $0.0$ \\
+Past/live comparison (A1--A3) & \texttt{138139e} & \texttt{6d8ea46} & 48 & 0 & $0.0$ \\
+One-beat seam (S1--S3) & \texttt{fce7455} & \texttt{98927db} & 48 & 0 & $0.0$ \\
+Moving seam (M1--M3) & \texttt{212e9a8} & \texttt{5fc0750} & 304 & 0 & $1.11\times 10^{-16}$ \\
+Verification certificates (A--H) & --- & \texttt{58047a3} & --- & --- & --- \\
+\midrule
+\textbf{Total} & & & \textbf{456} & \textbf{0} & $\mathbf{1.11\times 10^{-16}}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Background-Corrected Interaction Metrics}
+
+Compressing more rounds into \texttt{thin}'s boundary parity increases the archive's baseline advantage even with zero lost edges. Table~\ref{tab:bg} lists the exact zero-erasure background $G_{\varnothing}$ at each seam. All interactions are evaluated in unframed mode (\texttt{frame=None}) with known onset times $(t_A, t_B)$ using the background-corrected excess archive gain and normalized ratio, with every term measured at the same seam and timing-matched single-scar baselines $G_A(t_A)$ and $G_B(t_B)$:
+\begin{equation}
+\label{eq:dg}
+\Delta G^{\mathrm{true}}(t_A, t_B) = G_{AB}(t_A, t_B) - G_A(t_A) - G_B(t_B) + G_{\varnothing},
+\end{equation}
+\begin{equation}
+\label{eq:rtrue}
+R^{\mathrm{true}}(t_A, t_B) = \frac{G_{AB}(t_A, t_B) - G_{\varnothing}}{G_A(t_A) + G_B(t_B) - 2G_{\varnothing}}.
+\end{equation}
+Throughout this paper we define the unified order-asymmetry contrast as
+\begin{equation}
+\label{eq:dorder}
+\Delta_{\mathrm{order}}(a, b) = \Delta G^{\mathrm{true}}(a, b) - \Delta G^{\mathrm{true}}(b, a).
+\end{equation}
+
+\begin{table}[t]
+\centering
+\caption{Zero-erasure archive-gain background $G_{\varnothing}$ (pp) across the three archive/live seams.}
+\label{tab:bg}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Patch & Seam $1\mid 2$ ($N_{\mathrm{arch}}=2$) & Seam $2\mid 3$ ($N_{\mathrm{arch}}=3$) & Seam $3\mid 4$ ($N_{\mathrm{arch}}=4$) \\
+\midrule
+\texttt{Pen\_d4\_mid} ($n=26$) & $+0.002334$ & $+0.007003$ & $+0.016615$ \\
+\texttt{AB\_2scar} ($n=31$) & $+0.001919$ & $+0.005758$ & $+0.013051$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Exact Scope of Enumeration and Decoder Conventions}
+
+To state precisely what is exhaustive and avoid implying evaluation of the unrestricted physical noise distribution ($k \ge 3$), we record all eight conventions of the untouched \texttt{nd\_infer.py}/\texttt{nd\_surface.py} engine:
+\begin{enumerate}
+    \item \textbf{Physical window:} Fixed five-round window $T=5$, detector rounds $t \in \{0, 1, 2, 3, 4\}$. Seam $1\mid 2$ archives $\{0,1\}$ ($N_{\mathrm{arch}}=2, N_{\mathrm{live}}=3$); baseline Seam $2\mid 3$ archives $\{0,1,2\}$ ($N_{\mathrm{arch}}=3, N_{\mathrm{live}}=2$); Seam $3\mid 4$ archives $\{0,1,2,3\}$ ($N_{\mathrm{arch}}=4, N_{\mathrm{live}}=1$).
+    \item \textbf{Decoder enumeration weight:} Both \texttt{thin} and \texttt{thick} sum exact likelihood weights over all X-sector ordinary-fault combinations of weight $w \le w_{\mathrm{dec}} = 3$.
+    \item \textbf{Ordinary-fault scoring ensemble:} Evaluation is exhaustive over the truncated ensemble $k \in \{0, 1, 2\}$ at physical error rate $p = 10^{-3}$ ($\text{odds} = p/(1-p) = 1/999$): $n_{\mathrm{pool}} = 385$ locations on \texttt{Pen\_d4\_mid} ($74{,}306$ configurations: $1, 385, 73{,}920$) and $n_{\mathrm{pool}} = 460$ on \texttt{AB\_2scar} ($106{,}031$ configurations: $1, 460, 105{,}570$).
+    \item \textbf{Normalization over enumerated mass:} Each weight-$k$ sector is weighted by $\text{odds}^k$ and normalized by the exact truncated mass $M = 1 + n_{\mathrm{pool}}\,\text{odds} + \binom{n_{\mathrm{pool}}}{2}\text{odds}^2$, giving $M = 485{,}512 / 332{,}667 \approx 1.459453447$ on \texttt{Pen\_d4\_mid} and $M = 57{,}893 / 36{,}963 \approx 1.566241918$ on \texttt{AB\_2scar}.
+    \item \textbf{Erasure representation:} An X-sector erasure at $(q, t)$ is represented in the simulator by an unknown Pauli-$X$ contribution $e \in \{0, 1\}$ injected at qubit $q$ and onset round $t$ (active or inactive with probability $1/2$).
+    \item \textbf{Erasure-bit marginalization:} Single-scar scores average uniformly ($1/2$) over $e \in \{0,1\}$; two-scar scores average uniformly ($1/4$) over $(e_A, e_B) \in \{0,1\}^2$, and both decoders marginalize over the same known-onset erasure states.
+    \item \textbf{Tie-credit rule and tolerance:} A posterior $p_0 = w_0/(w_0 + w_1)$ is declared a tie whenever $|p_0 - 0.5| \le \varepsilon = 10^{-12}$, receiving credit $0.5$; otherwise the maximum-likelihood label receives $1.0$ if correct and $0.0$ if wrong.
+    \item \textbf{Archive construction vs.\ inference timing:} The compressed \texttt{thin} archive is built strictly by XORing archived detector rounds into the boundary parity $b_k = \bigoplus_{r=0}^{N_{\mathrm{arch}}-1} D_{k, r}$ without knowledge of future erasures; known onset times $(t_A, t_B)$ are supplied to both \texttt{thin} and \texttt{thick} only during inference.
+\end{enumerate}
+
+\section{Single-Fault Counting Law ($3/2$ and $4/3$)}
+\label{sec:counting}
+
+When two colliding erasures sit inside the compressed archive, staggering them onto distinct rounds produces an exact rational amplification of the single-fault ($k=1$) archive gain. Using exact rational arithmetic (\texttt{fractions.Fraction}) over the full $k=1$ pool, we certify that every $k=1$ collision excess is an exact integer multiple of one single-fault credit unit $u_1 = 100 \cdot \text{odds} / M$:
+\begin{align}
+u_1(\texttt{Pen\_d4\_mid}) &= \frac{100}{999 \cdot (485{,}512/332{,}667)} \approx 0.068587388\text{ pp}, \\
+u_1(\texttt{AB\_2scar}) &= \frac{100}{999 \cdot (57{,}893/36{,}963)} \approx 0.063911008\text{ pp}.
+\end{align}
+
+On both tilings, a \emph{single} bridge-exit qubit carries the entire $k=1$ collision channel: \texttt{X7} on \texttt{Pen\_coll} $(q_4, q_5)$ and \texttt{X8} on \texttt{AB\_coll2} $(q_{10}, q_{12})$, contributing exactly $+1 \cdot u_1$ per rescued archived round (Table~\ref{tab:certD}). Under simultaneous onset $(t_0, t_0)$, an ordinary single fault at $t = t_0$ produces the exact same full space-time detector signature as the paired erasure $(e_A=1, e_B=1)$ together with its weight-$4$ logical complement, rendering \texttt{thick} as blind as \texttt{thin} on that one round. Only the remaining $N_{\mathrm{arch}} - 1$ archived rounds are rescued. Under staggered onset $(t_A \neq t_B)$, no single-round fault can mimic both erasures simultaneously, so \texttt{thick} rescues all $N_{\mathrm{arch}}$ archived rounds. On \texttt{Pen\_coll} at $N_{\mathrm{arch}}=4$, two live-round terms in round~$4$ (\texttt{X7@t4} at $+1$ and \texttt{MZ15@t4} at $-1$) cancel identically to $0$.
+
+\begin{table}[t]
+\centering
+\caption{Exact rational $k=1$ counting certificate (\texttt{fractions.Fraction}) at archive depths $N_{\mathrm{arch}}=3$ and $N_{\mathrm{arch}}=4$.}
+\label{tab:certD}
+\small
+\begin{tabular}{@{}lcllrrr@{}}
+\toprule
+Pair & $N_{\mathrm{arch}}$ & Cell & Rescued $k=1$ Faults (Blind Round) & Exact Count & $\Delta G^{\mathrm{true}}_{k=1}$ (pp) & Exact Ratio \\
+\midrule
+\texttt{Pen\_coll} & 3 & $(1,1)$ & \texttt{X7@t0}, \texttt{X7@t2} (blind: $t=1$) & 2 & $0.137175$ & --- \\
+\texttt{Pen\_coll} & 3 & $(1,2)/(2,1)$ & \texttt{X7@t0}, \texttt{X7@t1}, \texttt{X7@t2} (none) & 3 & $0.205762$ & \textbf{3/2} \\
+\texttt{Pen\_coll} & 4 & $(2,2)$ & \texttt{X7@t0}, \texttt{X7@t1}, \texttt{X7@t3}$^*$ (blind: $t=2$) & 3 & $0.205762$ & --- \\
+\texttt{Pen\_coll} & 4 & $(2,3)/(3,2)$ & \texttt{X7@t0..t3}$^*$ (none) & 4 & $0.274350$ & \textbf{4/3} \\
+\midrule
+\texttt{AB\_coll2} & 3 & $(1,1)$ & \texttt{X8@t0}, \texttt{X8@t2} (blind: $t=1$) & 2 & $0.127822$ & --- \\
+\texttt{AB\_coll2} & 3 & $(1,2)/(2,1)$ & \texttt{X8@t0}, \texttt{X8@t1}, \texttt{X8@t2} (none) & 3 & $0.191733$ & \textbf{3/2} \\
+\texttt{AB\_coll2} & 4 & $(2,2)$ & \texttt{X8@t0}, \texttt{X8@t1}, \texttt{X8@t3} (blind: $t=2$) & 3 & $0.191733$ & --- \\
+\texttt{AB\_coll2} & 4 & $(2,3)/(3,2)$ & \texttt{X8@t0..t3} (none) & 4 & $0.255644$ & \textbf{4/3} \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\footnotesize $^*$Round $4$ on \texttt{Pen\_coll} has \texttt{X7@t4} ($+1$) and \texttt{MZ15@t4} ($-1$), summing identically to $0$. Unrounded increments: $0.068587388$~pp (Penrose) and $0.063911008$~pp (AB).}
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:counting} visualizes this single blind round alongside the exact rational count bars. Notice that simultaneous $(2,2)$ inside a four-round archive ($3$ rescued rounds) matches staggered $(1,2)$ inside a three-round archive ($3$ rescued rounds) to all digits: both count exactly $3\,u_1$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_counting_mechanism.png}
+    \caption{\textbf{The single-fault counting mechanism.} (a)~Round-by-round rescue diagram for \texttt{X7} (\texttt{Pen\_coll}) and \texttt{X8} (\texttt{AB\_coll2}) at $N_{\mathrm{arch}}=3$ and $N_{\mathrm{arch}}=4$. Under simultaneous onset, the onset round (hatched crimson) is blind to both \texttt{thin} and \texttt{thick}, leaving $N_{\mathrm{arch}}-1$ rescued rounds; staggering rescues all $N_{\mathrm{arch}}$ archived rounds. (b)~Exact rational $k=1$ excess bars confirming $3/2$ at depth $3$ and $4/3$ at depth $4$ on both tilings.}
+    \label{fig:counting}
+\end{figure}
+
+\section{The Quiet Zero Inside the Archive}
+\label{sec:quietzero}
+
+Inside the baseline three-round archive (Seam $2\mid 3$), swapping onset order $(1,2) \leftrightarrow (2,1)$ yields $\Delta_{\mathrm{order}}(1,2) = +0.000000$~pp across all four pairs. Per-configuration forensic inspection (\texttt{5065dcd}) shows that this zero is not inactivity, but a balanced configuration-level seesaw in the $k=2$ sector (Figure~\ref{fig:quietzero}):
+\begin{itemize}
+    \item \texttt{Pen\_coll} $(q_4, q_5)$: $96$ ordinary-fault configurations have nonzero corrected order contrast---$49$ positive configurations summing to $+0.002300$~pp and $47$ negative configurations summing to $-0.002300$~pp, cancelling to $+0.000000$~pp.
+    \item \texttt{AB\_coll2} $(q_{10}, q_{12})$: $66$ nonzero configurations---$33$ positive ($+0.001791$~pp) and $33$ negative ($-0.001791$~pp), cancelling to $+0.000000$~pp.
+\end{itemize}
+A concrete round-swapped twin on \texttt{Pen\_coll} illustrates the cancellation directly: configuration \texttt{cid=6484} (\texttt{X3@t1(Z3,Z4) + X18@t1(Z6)}) scores $g_{AB}(1,2) = 0.0$ vs.\ $g_{AB}(2,1) = -0.5$, giving $\Delta_{\mathrm{order}} = +0.5$ credit units ($+0.000034$~pp), while its exact $t=1 \leftrightarrow t=2$ partner \texttt{cid=6852} (\texttt{X3@t2(Z3,Z4) + X18@t2(Z6)}) scores $g_{AB}(1,2) = -0.5$ vs.\ $g_{AB}(2,1) = 0.0$, giving $\Delta_{\mathrm{order}} = -0.5$ ($-0.000034$~pp).
+
+Keeping raw and background-corrected contrasts separate is essential: before subtracting timing-matched single-scar baselines, raw $G_{AB}(1,2) - G_{AB}(2,1)$ is nonzero ($+0.000206$~pp on \texttt{Pen\_coll} across $61+$ vs.\ $57-$ configurations; $+0.000128$~pp on \texttt{AB\_coll2} across $77+$ vs.\ $75-$ configurations) because single-scar gain at $t=2$ sits immediately adjacent to the $2\mid 3$ seam and shifts slightly relative to $t=1$. Subtracting $G_A(t_A) + G_B(t_B)$ removes that single-scar boundary shift identically, revealing the quiet zero of the two-scar interaction.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_quiet_zero.png}
+    \caption{\textbf{The quiet zero inside the baseline archive.} (a)~Gross positive and gross negative per-configuration contributions to $(1,2)-(2,1)$ shown separately for background-corrected $\Delta G^{\mathrm{true}}$ (top, cancelling identically to $0.000000$~pp) and raw $G_{AB}$ (bottom, carrying the unsubtracted single-scar seam shift). (b)~An actual verified round-swapped twin on \texttt{Pen\_coll} (\texttt{cid=6484} vs.\ \texttt{cid=6852}) whose $+0.5$ and $-0.5$ scores cancel under $t=1 \leftrightarrow t=2$.}
+    \label{fig:quietzero}
+\end{figure}
+
+\section{Crossing the Seam and the Ring-2 Mirror Break}
+\label{sec:seam}
+
+Completing the full $3 \times 3$ timing matrix $(t_A, t_B) \in \{1, 2, 3\}^2$ at baseline Seam $2\mid 3$ reveals how the archive/live boundary acts as a selective filter (Table~\ref{tab:matrix23}). The moment one erasure crosses into the live round $t=3$---whether separated by two beats ($(1,3)$ vs.\ $(3,1)$) or a single beat ($(2,3)$ vs.\ $(3,2)$)---two things happen simultaneously:
+\begin{enumerate}
+    \item \textbf{The $k=1$ collision cliff:} The $+0.205762$~pp (\texttt{Pen\_coll}) and $+0.191733$~pp (\texttt{AB\_coll2}) $k=1$ collision portions drop to exact $0.000000$~pp across $(1,3)$, $(3,1)$, $(2,3)$, $(3,2)$, and $(3,3)$. Because one erasure is now live, \texttt{thin} resolves its timing just as well as \texttt{thick}, eliminating the single-fault archive advantage.
+    \item \textbf{4-for-4 emergent order asymmetry:} Aggregate $\Delta_{\mathrm{order}}$ breaks away from zero on all four pairs, with identical signs for one-beat and two-beat seam crossings (\texttt{Pen\_coll}: $+0.000069$ / $+0.000137$~pp; \texttt{Pen\_touch}: $-0.000069$ / $-0.000069$~pp; \texttt{AB\_coll2}: $+0.000256$ / $+0.000192$~pp; \texttt{AB\_touch}: $+0.000128$ / $+0.000128$~pp). On \texttt{AB\_touch}, straddling the seam produces the global maximum of the entire $3\times 3$ matrix ($+0.000640$~pp, $R^{\mathrm{true}} = 1.122\times$ at $(1,3)$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Complete $3\times 3$ timing matrix at baseline Seam $2\mid 3$ ($N_{\mathrm{arch}}=3$): background-corrected $\Delta G^{\mathrm{true}}$ (pp) and order asymmetry $\Delta_{\mathrm{order}}$ (pp).}
+\label{tab:matrix23}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Pair & $(1,1)$ & $(1,2)/(2,1)$ & $(2,3)$ & $(3,2)$ & $(1,3)$ & $(3,1)$ & $(3,3)$ \\
+\midrule
+\texttt{Pen\_coll} & $+0.181458$ & $+0.273457$ & $-0.000206$ & $-0.000275$ & $-0.000343$ & $-0.000481$ & $-0.000618$ \\
+\texttt{Pen\_touch} & $-0.001098$ & $-0.001167$ & $-0.000069$ & $+0.000000$ & $-0.000137$ & $-0.000069$ & $+0.000000$ \\
+\texttt{AB\_coll2} & $+0.176507$ & $+0.268759$ & $+0.000384$ & $+0.000128$ & $+0.000768$ & $+0.000576$ & $+0.000192$ \\
+\texttt{AB\_touch} & $+0.000256$ & $+0.000512$ & $+0.000384$ & $+0.000256$ & $+0.000640$ & $+0.000512$ & $+0.000064$ \\
+\midrule
+\multicolumn{8}{@{}l@{}}{\footnotesize $\Delta_{\mathrm{order}}$ at $(1,2)$: $0.000000$ (4-for-4). At $(2,3)$: $+0.000069$, $-0.000069$, $+0.000256$, $+0.000128$~pp. At $(1,3)$: $+0.000137$, $-0.000069$, $+0.000192$, $+0.000128$~pp.}
+\end{tabular}
+\end{table}
+
+\subsection{Ring-2 Mirror-Break Certificate on \texttt{Pen\_coll} $(q_4, q_5)$}
+
+Our pre-registered protocol initially treated \texttt{Pen\_coll} $(q_4, q_5)$ as a nominally symmetric control, yet its seam order asymmetry ($+0.000137$~pp at $(1,3)$, $+0.000069$~pp at $(2,3)$) exceeded that of \texttt{Pen\_touch}. A direct rooted Tanner-graph and Weisfeiler--Lehman (WL) neighborhood certificate explains why the aperiodic floor stops being a mirror at Ring~2:
+\begin{itemize}
+    \item \textbf{Ring~1 (identical):} Both $q_4$ (incident Z-faces $\{Z_3, Z_5\}$, X-checks $\{X_1, X_3\}$) and $q_5$ (Z-faces $\{Z_5, Z_6\}$, X-checks $\{X_1, X_5\}$) share the exact same local signature: $(\deg_Z, \deg_X) = (2, 2)$, Z-face weights $(4, 4)$ with $(0, 1)$ boundary edges (\texttt{Bulk+MidYard}), and X-check weights $(3, 4)$.
+    \item \textbf{Ring~2 / WL step~1 (mirror break):} Comparing the two exit faces $Z_3 = \{q_3, q_4, q_7, q_{10}\}$ (for $q_4$) and $Z_6 = \{q_5, q_6, q_{14}, q_{18}\}$ (for $q_5$), the boundary corner $\{q_3, q_7\}$ on $Z_3$ meets the \textbf{$5$-valent Penrose star vertex $X_2$ (weight $5$)}, giving $q_3$ X-weights $(4, 5)$ and exit edge $q_7$ X-weights $(3, 5)$. By contrast, the mirror corner $\{q_6, q_{18}\}$ on $Z_6$ meets the \textbf{$4$-valent vertex $X_7$ (weight $4$)}, giving $q_6$ X-weights $(4, 4)$ and exit edge $q_{18}$ X-weights $(3, 4)$.
+\end{itemize}
+In the per-configuration seam forensic lineup (\texttt{98927db}), this Ring-2 vertex-degree asymmetry surfaces directly in the leading opposing fault families: \texttt{X5(Z5,Z6)+X7(Z3)} contributes $12$ fault configurations ($+0.000858$~pp at $(1,3)$; $+0.000790$~pp at $(2,3)$) against only $9$ for its mirror partner \texttt{X4(Z3,Z5)+X18(Z6)} ($-0.000652$~pp / $-0.000618$~pp).
+
+\section{Moving the Pencil Line}
+\label{sec:moving}
+
+To test whether the $k=1$ cliff and emergent order asymmetry belong to the compression boundary rather than to particular round numbers, we held the five-round physical histories and \texttt{thick} decoder fixed and moved only \texttt{thin}'s seam earlier to $1\mid 2$ ($N_{\mathrm{arch}}=2$) and later to $3\mid 4$ ($N_{\mathrm{arch}}=4$) (protocol \texttt{212e9a8}, results \texttt{5fc0750}; Figure~\ref{fig:moving}).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_moving_seam_control.png}
+    \caption{\textbf{Moving-seam control.} (a)~Single-fault ($k=1$) collision excess on \texttt{Pen\_coll} and \texttt{AB\_coll2} switches OFF to exact $0.000$~pp when the seam enters $(1,2)$ at $1\mid 2$ and snaps back ON when the seam leaves $(2,3)$ at $3\mid 4$. (b)~Fine-scale two-fault order asymmetry $\Delta_{\mathrm{order}}$ across all four pairs. \texttt{AB\_touch} locks at $+0.000128$~pp ($+2.0\,u_2$) whenever it straddles a seam and collapses to $0.000000$~pp inside the archive; colliding pairs retain $\mp 1.0\,u_2$ seam-adjacency residuals at $3\mid 4$.}
+    \label{fig:moving}
+\end{figure}
+
+\subsection{Exact $k=2$ Scoring Quanta}
+
+Before interpreting the fine-scale $k=2$ residuals, we derive the exact scoring unit from the ensemble normalization. For a $k=2$ configuration, the prior weight is $\text{odds}^2 / M$. Under four-state erasure averaging ($1/4$) and tie credit $1/2$, the smallest atomic single-variant step is $\delta_{\min} = \frac{1}{8}\,u_2$, where one full-configuration $k=2$ credit unit $u_2 = 100 \cdot \text{odds}^2 / M$ equals:
+\begin{align}
+u_2(\texttt{Pen\_d4\_mid}) &= 0.000068656\text{ pp} \quad (\tfrac{1}{8}\,u_2 = 0.000008582\text{ pp}), \\
+u_2(\texttt{AB\_2scar}) &= 0.000063975\text{ pp} \quad (\tfrac{1}{8}\,u_2 = 0.000007997\text{ pp}).
+\end{align}
+Every fine-scale effect in Table~\ref{tab:moving} is an exact integer multiple of $u_2$ (i.e., multiples of $8$ atomic steps): the Seam $3\mid 4$ collision residuals on \texttt{Pen\_coll} ($-0.000069$~pp) and \texttt{AB\_coll2} ($+0.000064$~pp) are exact $\mp 1.0\,u_2$; \texttt{AB\_touch}'s seam asymmetry ($+0.000128$~pp) is exact $+2.0\,u_2$; and \texttt{AB\_touch}'s within-archive step ($+0.000256$~pp) is exact $+4.0\,u_2$.
+
+\begin{table}[t]
+\centering
+\caption{Moving-seam summary: fixed $(1,2)$ vs.\ $(2,1)$ across seams $2\mid 3$ and $1\mid 2$, and fixed $(2,3)$ vs.\ $(3,2)$ across seams $2\mid 3$ and $3\mid 4$.}
+\label{tab:moving}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Pair & \multicolumn{2}{c}{Fixed $(1,2)-(2,1)$ $\Delta_{\mathrm{order}}$ (pp)} & \multicolumn{2}{c}{Fixed $(2,3)-(3,2)$ $\Delta_{\mathrm{order}}$ (pp)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Seam $2\mid 3$ (Arch.) & Seam $1\mid 2$ (Strad.) & Seam $2\mid 3$ (Strad.) & Seam $3\mid 4$ (Arch.) \\
+\midrule
+\texttt{Pen\_coll} & $+0.000000$ & $+0.000000$ & $+0.000069$ & $-0.000069$ ($-1.0\,u_2$) \\
+\texttt{Pen\_touch} & $+0.000000$ & $-0.000000$ & $-0.000069$ & $+0.000000$ \\
+\texttt{AB\_coll2} & $+0.000000$ & $+0.000064$ & $+0.000256$ & $+0.000064$ ($+1.0\,u_2$) \\
+\texttt{AB\_touch} & $+0.000000$ & $+0.000128$ & $+0.000128$ & $+0.000000$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Pre-Registered Verdicts and Two Informative Boundary Misses}
+
+\begin{itemize}
+    \item \textbf{M2 ($k=1$ cliff and $N_{\mathrm{arch}}/(N_{\mathrm{arch}}-1)$ law): fully confirmed.} Moving the seam into $(1,2)$ switches $k=1$ from $+0.205762$ / $+0.191733$~pp to exact $0.000000$~pp on both tilings. Moving the seam past $(2,3)$ switches $k=1$ back on to $+0.274350$ / $+0.255644$~pp, yielding exact $4/3$ over simultaneous $(2,2)$ on both tilings.
+    \item \textbf{M3 (\texttt{AB\_touch} seam lock): fully confirmed.} Whenever \texttt{AB\_touch} straddles a seam ($1\mid 2$ or $2\mid 3$, one-beat or two-beat), $\Delta_{\mathrm{order}} = +0.000128$~pp ($+2.0\,u_2$); whenever it is swallowed inside the archive ($2\mid 3$ or $3\mid 4$), $\Delta_{\mathrm{order}} = 0.000000$~pp. Moreover, its pure-$k=2$ archive excess steps in exact multiples of $+4.0\,u_2 = +0.000256$~pp: $1\to 2$ ($2.000\times$) at $N_{\mathrm{arch}}=3$ and $3\to 4$ ($+0.000768 \to +0.001024$~pp, exact $4/3$) at $N_{\mathrm{arch}}=4$.
+    \item \textbf{M1 (seam-following order asymmetry): partially supported, with two clear misses.} First, at Seam $1\mid 2$ ($N_{\mathrm{arch}}=2$), both Ammann--Beenker pairs turned on with the predicted positive signs, but both Penrose pairs stayed at exact $0.000000$~pp---showing that Penrose's seam asymmetry requires at least $N_{\mathrm{arch}}=3$ archived rounds. Second, at Seam $3\mid 4$ ($N_{\mathrm{arch}}=4$), both touching pairs collapsed to exact $0.000000$~pp, whereas both colliding pairs retained a $\mp 1.0\,u_2$ residual ($<0.02\%$ of total excess; their $k=1$ channels remain strictly symmetric). Inside $\{0,1,2,3\}$, round $t=2$ is interior while $t=3$ sits immediately adjacent to the live round $t=4$, breaking strict time-translation equivalence between the two onset positions relative to the seam.
+\end{itemize}
+
+\subsection{The \texttt{Pen\_touch} ``Diagonal of Zeros''}
+
+Contrasting raw overall archive-gain differences $G_{AB}(2,3) - G_{AB}(3,2)$ against background-corrected interaction differences $\Delta_{\mathrm{order}}(2,3)$ on \texttt{Pen\_touch} $(q_3, q_9)$ illustrates why baseline subtraction cannot be omitted (Table~\ref{tab:diagonal}). Across seams $2\mid 3$ and $3\mid 4$, the zeros lie strictly on the diagonal: at Seam $2\mid 3$, raw $G_{AB}$ happens to be equal ($+0.012083$ vs.\ $+0.012083$~pp, difference $0.000000$~pp) while the corrected interaction is $-0.000069$~pp ($-1.0\,u_2$); at Seam $3\mid 4$, raw $G_{AB}$ shifts by $-0.000481$~pp ($+0.033710$ vs.\ $+0.034191$~pp, $-7.0\,u_2$) due to single-scar seam adjacency, while the corrected interaction collapses to exact $0.000000$~pp.
+
+\begin{table}[t]
+\centering
+\caption{\texttt{Pen\_touch} $(q_3, q_9)$ ``diagonal of zeros'' at fixed $(2,3)$ vs.\ $(3,2)$ across seams $2\mid 3$ and $3\mid 4$ (values in pp, verified directly from saved JSONs).}
+\label{tab:diagonal}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Seam & Raw Overall $G_{AB}(2,3) - G_{AB}(3,2)$ & Corrected Interaction $\Delta_{\mathrm{order}}(2,3)$ \\
+\midrule
+Seam $2\mid 3$ ($N_{\mathrm{arch}}=3$, straddling) & $\mathbf{+0.000000}$ & $-0.000069$ \\
+Seam $3\mid 4$ ($N_{\mathrm{arch}}=4$, inside archive) & $-0.000481$ & $\mathbf{+0.000000}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Scope}
+\label{sec:discussion}
+
+Moving the pencil line separates two distinct mechanisms that coexist inside a bounded streaming decoder. In the single-fault ($k=1$) sector, archive compression creates a pure round-counting problem: any colliding pair inside an $N_{\mathrm{arch}}$-round archive trades one blind simultaneous round for full visibility under staggering, producing the exact rational law $N_{\mathrm{arch}}/(N_{\mathrm{arch}}-1)$ and extinguishing to zero the moment the seam cuts between the two scars. In the two-fault ($k=2$) sector, the archive/live boundary filters how local geometric asymmetries---such as the Ring-2 $5$-valent vs.\ $4$-valent vertex break on \texttt{Pen\_coll} or the weight-$5$ bridge structure of \texttt{AB\_touch}---translate into directional order sensitivity.
+
+\paragraph{Exploratory follow-up (outside frozen predictions): decomposition of \texttt{AB\_touch}'s $+4.0\,u_2$ archive step.}
+To check whether \texttt{AB\_touch}'s identical $+0.000256$~pp ($+4.0\,u_2$) staggered-minus-simultaneous step at $N_{\mathrm{arch}}=3$ and $N_{\mathrm{arch}}=4$ reflects the same underlying mechanism or an accidental numerical coincidence, we performed a post-hoc per-configuration decomposition (\texttt{58047a3}). At both archive depths, the exact same three measurement-assisted weight-$5$ bridge families---\texttt{X3(Z2)+MZ6}, \texttt{X9(Z3,Z5)+MZ2}, and \texttt{X9(Z3,Z5)+MZ6}, each contributing $+2.0\,u_2$ ($+6.0\,u_2$ combined)---shift forward by one round from $(1,0)/(1,1)$ at $N_{\mathrm{arch}}=3$ to $(2,1)/(2,2)$ at $N_{\mathrm{arch}}=4$, while the remaining data-data seesaw configurations ($36$ total nonzero configurations at depth $3$ vs.\ $30$ at depth $4$) net to $-2.0\,u_2$ in both cases, yielding exact $+4.0\,u_2 = +0.000256$~pp at both depths.
+
+\paragraph{Scope.}
+Our findings are exact within the enumerated $k \le 2$, $w_{\mathrm{dec}}=3$, $T=5$ model on two certified $d=(4,4)$ aperiodic patches at $p = 10^{-3}$. Extending the counting law to higher code distances ($d \ge 5$, where weight-$3$ ordinary faults become dominant), testing circuit-level noise beyond phenomenological X/MZ faults, and examining unknown staggered clocks $(t_A, t_B)$ remain open directions for future work.
+
+At root, the experiment asks what a bounded present must carry forward for an earlier distinction to remain recoverable. For the systems studied here, part of the answer can be counted in individual rounds. Another part depends on the geometry of the neighbourhood in which the distinction was made, and on which relationships survive the compression of its history.
+
+\section*{Acknowledgements}
+The author warmly thanks GPT-6.2 Astra for designing the moving-seam control, auditing the commit ledger and enumeration conventions, and identifying the \texttt{Pen\_touch} diagonal of zeros; Gemini / Antigravity for implementing the exact $O(1)$ moving-seam engine, producing the rational counting and Ring-2 mirror-break certificates, and assembling the verification figures and manuscript; and Claude for foundational contributions to the aperiodic patch geometry pipeline and bridge-count diagnostics.
+
+\begin{thebibliography}{9}
+
+\bibitem{skoric2023}
+L.~Skoric, D.~E.~Browne, K.~M.~Barnes, N.~I.~Gillespie, and E.~T.~Campbell,
+``Parallel window decoding enables scalable fault tolerant quantum computation,''
+\textit{Nature Communications} \textbf{14}, 7040 (2023).
+
+\bibitem{delfosse2020}
+N.~Delfosse and G.~Z\'emor,
+``Linear-time maximum likelihood decoding of surface codes over the quantum erasure channel,''
+\textit{Physical Review Research} \textbf{2}, 033042 (2020).
+
+\bibitem{stace2009}
+T.~M.~Stace, S.~D.~Barrett, and A.~C.~Doherty,
+``Thresholds for topological codes in the presence of loss,''
+\textit{Physical Review Letters} \textbf{102}, 200501 (2009).
+
+\bibitem{li2023}
+Z.~Li and L.~Boyle,
+``The Penrose tiling is a quantum error-correcting code,''
+\texttt{arXiv:2311.13040} (2023).
+
+\bibitem{batle2026}
+J.~Batle and A.~Bednorz,
+``Aperiodic and quasicrystalline structures in surface-code error correction,''
+\texttt{arXiv:2607.15326} (2026).
+
+\bibitem{niedzwiecki_static_d4}
+K.~T.~Niedzwiecki,
+``From One Ring to Two: Memory Lightcones and Two-Scar Interactions on $d=(4,4)$ Aperiodic Surface Codes,''
+Zenodo, \texttt{10.5281/zenodo.24644747} [VERIFY ZENODO DOI] (2026).
+
+\bibitem{niedzwiecki_two_zeros}
+K.~T.~Niedzwiecki,
+``Two Kinds of Zero and a Shared-Clock Beacon,''
+Zenodo, [VERIFY ZENODO DOI] (2026).
+
+\end{thebibliography}
+
+\end{document}
