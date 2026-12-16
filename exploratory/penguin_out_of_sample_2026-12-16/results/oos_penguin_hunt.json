@@ -1,0 +1,149 @@
+{
+  "part1_census": {
+    "summary": {
+      "worlds_checked": 24,
+      "total_sibling_forks": 3,
+      "empty_jams": 3,
+      "empty_guess_before_jam": 0,
+      "empty_pure_forced_to_jam": 3,
+      "pos_jams": 0,
+      "elapsed_seconds": 323.35
+    },
+    "forks": [
+      {
+        "world": 1,
+        "arm": "B",
+        "entry_step": 17,
+        "end_lbl": "first",
+        "entry_tris": 271,
+        "parent_area": 0.03662248841552158,
+        "empty_opt_idx": 0,
+        "pos_opt_idx": 1,
+        "pos_area": 0.03662248841552158,
+        "empty_outcome": {
+          "start_tris": 271,
+          "end_tris": 846,
+          "first_guess": null,
+          "first_jam": {
+            "step": 25,
+            "tris": 846,
+            "status": "JAM",
+            "area_at_jam": 0.0
+          }
+        },
+        "pos_outcome": {
+          "start_tris": 271,
+          "end_tris": 569,
+          "first_guess": {
+            "step": 9,
+            "tris": 295
+          },
+          "first_jam": null
+        }
+      },
+      {
+        "world": 5,
+        "arm": "B",
+        "entry_step": 17,
+        "end_lbl": "first",
+        "entry_tris": 271,
+        "parent_area": 0.03662248841552175,
+        "empty_opt_idx": 0,
+        "pos_opt_idx": 1,
+        "pos_area": 0.03662248841552175,
+        "empty_outcome": {
+          "start_tris": 271,
+          "end_tris": 846,
+          "first_guess": null,
+          "first_jam": {
+            "step": 25,
+            "tris": 846,
+            "status": "JAM",
+            "area_at_jam": 0.0
+          }
+        },
+        "pos_outcome": {
+          "start_tris": 271,
+          "end_tris": 545,
+          "first_guess": {
+            "step": 9,
+            "tris": 295
+          },
+          "first_jam": null
+        }
+      },
+      {
+        "world": 21,
+        "arm": "B",
+        "entry_step": 17,
+        "end_lbl": "first",
+        "entry_tris": 271,
+        "parent_area": 0.03662248841552141,
+        "empty_opt_idx": 0,
+        "pos_opt_idx": 1,
+        "pos_area": 0.03662248841552141,
+        "empty_outcome": {
+          "start_tris": 271,
+          "end_tris": 846,
+          "first_guess": null,
+          "first_jam": {
+            "step": 25,
+            "tris": 846,
+            "status": "JAM",
+            "area_at_jam": 0.0
+          }
+        },
+        "pos_outcome": {
+          "start_tris": 271,
+          "end_tris": 712,
+          "first_guess": {
+            "step": 9,
+            "tris": 295
+          },
+          "first_jam": null
+        }
+      }
+    ]
+  },
+  "part2_handoff_and_delay": [
+    {
+      "world": 1,
+      "arm": "B",
+      "entry_step": 17,
+      "end_lbl": "first",
+      "jam_step": 25,
+      "handoff_predictions_total": 149,
+      "handoff_predictions_matched": 147,
+      "handoff_accuracy": 0.986577,
+      "longest_chain_len": 25,
+      "best_jam_chain_len": 9,
+      "delay_intervention": {
+        "chain_len": 9,
+        "chain_start_step": 16,
+        "chain_end_step": 24,
+        "withheld_index": 4,
+        "withheld_step": 20,
+        "jam_steps_h0_to_h7": [
+          25,
+          26,
+          26,
+          27,
+          27,
+          28,
+          28,
+          28
+        ],
+        "blocked_counts_h0_to_h7": [
+          2,
+          2,
+          2,
+          1,
+          1,
+          5,
+          5,
+          2
+        ]
+      }
+    }
+  ]
+}
