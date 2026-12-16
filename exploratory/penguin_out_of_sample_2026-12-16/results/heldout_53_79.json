@@ -1,0 +1,22 @@
+{
+  "range": [
+    53,
+    80
+  ],
+  "heldout_census": {
+    "summary": {
+      "worlds_checked": 27,
+      "total_sibling_forks": 0,
+      "empty_jams": 0,
+      "empty_guess_before_jam": 0,
+      "empty_pure_forced_to_jam": 0,
+      "pos_jams": 0,
+      "elapsed_seconds": 476.32
+    },
+    "forks": []
+  },
+  "world_1B_agreement_and_geom": null,
+  "new_distinct_handoff_delay": [],
+  "new_distinct_agreement_and_geom": [],
+  "elapsed_seconds": 476.32
+}

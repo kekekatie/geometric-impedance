@@ -1,0 +1,198 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\title{\textbf{When Space Becomes a Clock: Finite-Speed Causality and Head-On Constraint Collisions in Growing Penrose Tilings}}
+\author{K.~T.~Niedzwiecki \\ \small Independent Researcher, South Australia \\ \small \texttt{niedzkatie@gmail.com}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When a Penrose tiling is grown tile by tile under purely local matching rules, the builder has no access to the five-dimensional cut-and-project window that governs global extendability. A single locally legal placement can empty the global projection window while leaving the growing boundary free to lay hundreds of additional legal triangles before a local contradiction finally arrives. Using the untouched local accretion engine on both a discovery fork (World~7, $782$ entry triangles) and a pre-registered $79$-world out-of-sample scan yielding a distinct fork geometry (World~1B, $271$ entry triangles), we show how global inconsistency travels through a self-making front. Inside a single growth history, an edge-to-edge constraint-handoff detector predicts the next forced placement with $99.83\%$ accuracy on World~7 ($589/590$) and $98.66\%$ out-of-sample on World~1B ($147/149$), tracing forced chains of $19$ to $25$ consecutive transfers directly into the collision zone. Withholding a single mid-chain tile for $h = 0, 1, \dots, 7$ batches shifts the jam arrival time at exact half-speed---$\Delta T(h) = \lfloor h/2 \rfloor$ on World~7 ($99 \to 102$) and $\Delta T(h) = \lceil h/2 \rceil$ on World~1B ($25 \to 28$ for $h \le 6$, saturating at $h=7$)---providing direct causal proof of a head-on collision between two unit-speed advancing fronts. On an eight-edge collision strip with three opposite joins, the collision step and blocked-edge index invert all $64$ input advance pairs $(a, b) \in \{0,\dots,7\}^2$ with $100\%$ accuracy, turning spatial collision position into a clock for relative start time. Conversely, when two incoming fronts agree rather than collide, they form redundant local backups ($310/310$ occurrences on World~7 and $14/14$ on World~1B, $0$ conflicts, $100\%$ next-batch placement). Together, these results show how a locally growing aperiodic medium enforces a finite speed of causality, cushions ordinary growth through redundant agreement, and encodes hidden timing in the geometry of head-on collisions.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In the classical cut-and-project construction of Penrose tilings \cite{penrose1974,debruijn1981}, global order is imposed from above: a five-dimensional lattice is sliced through a fixed acceptance window in perpendicular space, and the resulting two-dimensional tiling is already globally consistent everywhere. A fundamentally different question arises when a tiling is \emph{grown from the inside} by a local builder that sees only the edges touching its active frontier \cite{socolar1990}. On a self-making front, there is no global oracle and no access to the hidden perpendicular-space window.
+
+In our companion studies of memory-bounded dynamics across growing graphs, live tiling skins, and aperiodic surface-code decoders \cite{niedzwiecki_pencil_line,niedzwiecki_two_zeros}, a recurring structural theme emerged: when a system cannot inspect its complete past or its global embedding, information propagates outward at a finite speed, and collisions between distinct signals carry timing information. In surface-code decoding, two erasures sharing a bridge or an unknown clock couple across space to reveal when an event occurred. Here we report the direct geometric counterpart inside deterministic, locally grown Penrose tilings.
+
+Specifically, we investigate what happens after a locally legal choice empties the five-dimensional projection window (the ``Ghost Ninth'' transition). Rather than halting immediately, the local builder continues for tens of forced batches before two locally compulsory triangles collide at a shared corner. By combining a discovery analysis on World~7 with a pre-registered $79$-world out-of-sample replication (`experiment/penguin-out-of-sample-2026-12-16`), we establish four concrete mechanisms:
+\begin{enumerate}
+    \item \textbf{Finite-speed causal delay:} Global window loss arrives locally only after $25$ to $43$ forced batches of locally legal growth, whereas strictly window-positive sibling controls continue without jamming.
+    \item \textbf{Single-world domino relays:} Without comparing two histories, a purely local \texttt{singleton} $\to$ \texttt{binary} $\to$ \texttt{singleton} detector predicts next-batch forced placements with $98.7\%$--$99.8\%$ accuracy across chains spanning up to $25$--$50$ transfers.
+    \item \textbf{The half-speed staircase:} Withholding a single mid-chain tile for $h$ batches shifts the jam by $+1$ batch per $2$ batches of delay ($\lfloor h/2 \rfloor$ or $\lceil h/2 \rceil$), the unmistakable kinematic signature of two unit-speed fronts meeting head-on.
+    \item \textbf{Space as a clock, and agreement as cushioning:} On an eight-edge collision strip, reading \emph{where} and \emph{when} the two fronts collide recovers all $64$ hidden start-time pairs $(a, b)$ bijectively. When two incoming fronts instead agree, they act as redundant two-sided backups ($324/324$ across both worlds, $0$ conflicts).
+\end{enumerate}
+
+\section{Engine, Fork Selection, and Pre-Registered Replication}
+\label{sec:methods}
+
+All simulations use the untouched local Penrose accretion engine (\texttt{paired\_front.py} at repository commit \texttt{84130b97f5044197392e72cd53e0e71f81b043f3}). At each batch under the patient scheduler (\texttt{SN.patient}), all frontier edges with a single legal decorated candidate are collected (deduplicated by decorated key), rechecked for local legality, and inserted before any free choice (\texttt{guess}) is permitted. Global extendability is tracked independently via the area of the feasible five-dimensional projection window (\texttt{Sl.area(Sl.region(Sl.constraints(tris, rank)))}) solved by linear programming; the local builder never reads this quantity.
+
+The phenomenon was first discovered on \textbf{World~7} (branch~B, step~56, $782$ triangles; repository notes \texttt{PENGUINS-2026-12-15-GHOST.md} through \texttt{PENGUINS-2026-12-16-ONE-WORLD.md}), where taking ordered candidate~$0$ on the last sorted frontier edge empties the common projection window while candidate~$1$ retains positive window area ($0.0139885458$). To test whether these mechanisms generalize beyond World~7, we froze a pre-registered out-of-sample protocol (\texttt{PROTOCOL\_OOS\_MULTIWORLD.md}, commit \texttt{c1c854b}) and scanned all $79$ remaining fresh wedge centres $k \in \{0,\dots,79\} \setminus \{7\}$ (both initial arms A and B, up to $25$ entry steps on patches $\le 650$ triangles, followed forward up to $45$ steps with window-positive controls constrained to pick window-positive candidates at subsequent guesses).
+
+\section{The Delayed News: Window Loss vs.\ Local Arrival}
+\label{sec:delayed}
+
+Figure~\ref{fig:delayed} and Table~\ref{tab:census} summarize the causal delay between global window loss and local contradiction across both the World~7 discovery fork and the $79$-world out-of-sample census.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_delayed_news.png}
+    \caption{\textbf{The delayed news.} Relative timelines after a fork where one locally legal candidate empties the five-dimensional projection window while its sibling retains positive window area. On World~7 ($782$ entry triangles), the window-empty arm lays $1{,}543$ additional locally legal triangles across $43$ forced batches before jamming; on out-of-sample World~1B ($271$ entry triangles), it runs $25$ pure forced batches before jamming. In both cases, the window-positive sibling reaches a fresh free choice and continues without jamming.}
+    \label{fig:delayed}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Window-empty vs.\ strictly window-positive sibling forks across World~7 (discovery) and the $79$-world out-of-sample scan ($k \in \{0,\dots,79\} \setminus \{7\}$).}
+\label{tab:census}
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Dataset & Entry Tris & Parent Area & Empty Delay to Jam & Empty Escapes & Pos.\ Next Guess & Pos.\ Jams \\
+\midrule
+World 7 (Discovery, step 56) & 782 & $0.013989$ & $+43$ batches & 0/1 & $+17$ batches & 0/1 \\
+79-World OOS Census ($k \neq 7$)$^*$ & 271 & $0.036622$ & $+25$ batches & 0/3 & $+9$ batches & 0/3 \\
+\bottomrule
+\multicolumn{7}{@{}l@{}}{\footnotesize $^*$Three early sibling forks found in $k \in \{0,\dots,79\}\setminus\{7\}$ (\texttt{w=1B}, \texttt{5B}, \texttt{21B}), all locally isomorphic copies of one distinct $271$-triangle entry geometry (distinct from World~7's $782$-triangle fork).}
+\end{tabular}
+\end{table}
+
+Across all $79$ out-of-sample worlds ($158$ initial arms), early window-empty forks are rare: three worlds (\texttt{1B}, \texttt{5B}, \texttt{21B}) hit an early sibling fork at step~$17$ with $271$ triangles and parent area $0.0366224884$. By Penrose local isomorphism, these three occurrences represent one distinct entry geometry, completely distinct in size, window area, and causal delay from World~7 ($782$ triangles, $+43$ steps). In $3/3$ cases, the window-empty arm ran purely by forced propagation straight to a local jam at $+25$ batches without ever reaching another free choice (confirming pre-registered prediction~P1). In $3/3$ cases, the strictly window-positive sibling control reached a fresh free choice at $+9$ batches and recorded $0$ jams over the $45$-step horizon. (In an unconstrained preliminary run on \texttt{5B}, the positive sibling jammed at $+23$ only after a later random guess emptied its own projection window.)
+
+\section{Single-World Domino Relays}
+\label{sec:relay}
+
+How does a global inconsistency planted at step~$17$ or step~$56$ travel across hundreds of locally legal tiles to cause a jam $25$ to $43$ batches later? To detect constraint propagation inside a \emph{single} growth trajectory---without comparing two parallel histories---we apply a strictly local handoff detector (\texttt{PENGUINS-2026-12-16-ONE-WORLD.md}):
+\begin{quote}
+On each snapshot before the jam, locate every frontier edge with a single legal decorated candidate (\texttt{singleton}) sharing a vertex with a two-candidate frontier edge (\texttt{binary}). Insert the compulsory tile alone into a scratch copy of the patch. If exactly one candidate survives on the adjacent binary edge, predict that decorated tile as a singleton in the next batch, and link consecutive edges whenever the actual next snapshot confirms the exact same decorated singleton.
+\end{quote}
+
+The detector is extraordinarily accurate in both worlds (Figure~\ref{fig:relay}):
+\begin{itemize}
+    \item \textbf{World~7 (discovery, steps 56--109):} $589$ of $590$ local handoff predictions matched the actual next batch state ($99.83\%$), with a single exception at step~$105$ and a longest confirmed chain of $50$ transfers. Two $18$-transfer chains (north, steps 80--98; south, steps 87--105) map onto one another by exact reflection with maximum vertex error below $10^{-13}$ in engine coordinates. Across all $36$ links of these two chains, omitting only the source placement restores both options at the recipient, and removing the final placement prevents the nearby blockage.
+    \item \textbf{World~1B (out-of-sample, steps 1--25):} $147$ of $149$ local handoff predictions matched the actual next batch state ($98.66\%$, confirming pre-registered prediction~P2). The longest confirmed chain spans all $25$ transfers of the causal delay, and a $9$-step chain (steps $16$--$24$) runs directly into the blocked collision edges at step~$25$ (Figure~\ref{fig:relay}a).
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_domino_relay.png}
+    \caption{\textbf{Edge-to-edge constraint propagation inside a single growing world.} (a)~Actual Penrose patch of out-of-sample World~1B at the step-$25$ jam, overlaid with the $25$-transfer longest confirmed chain (teal), the $9$-step jam-feeding chain (amber, steps $16$--$24$), the withheld mid-chain tile at step~$20$ (black ring), and the blocked collision edges at step~$25$ (crimson). (b)~Single-world next-batch handoff confirmation accuracy on World~7 ($589/590 = 99.83\%$) and World~1B ($147/149 = 98.66\%$).}
+    \label{fig:relay}
+\end{figure}
+
+\section{The Half-Speed Staircase: Proof of Head-On Collision}
+\label{sec:staircase}
+
+A chain of forced tiles feeding into a jam does not by itself prove a head-on collision: a single front hitting a stationary boundary would also jam, and holding that front back by $h$ batches would delay the jam by a full $+h$ batches (unit speed, slope~$1$). By contrast, when two unit-speed fronts advance toward each other from opposite ends of a track, holding one front back by $h$ batches allows the opposing front to cover half the gap during the wait, shifting the collision time by only \emph{half} the delay (slope~$1/2$):
+\begin{equation}
+\label{eq:halfspeed}
+\Delta T(h) = T_{\mathrm{jam}}(h) - T_{\mathrm{jam}}(0) \in \bigl\{\lfloor h/2 \rfloor,\; \lceil h/2 \rceil\bigr\},
+\end{equation}
+where the choice between floor and ceiling reflects whether the unperturbed collision falls on a half-integer join between two adjacent edges or on a single integer edge.
+
+To test Eq.~\eqref{eq:halfspeed} causally, we withhold \emph{only} a single mid-chain forced tile for $h = 0, 1, 2, 3, 4, 5, 6, 7$ batches while allowing all other forced growth to proceed normally (Figure~\ref{fig:staircase}):
+\begin{itemize}
+    \item \textbf{World~7 (north and reflected south chains):} Withholding the $10$th forced tile yields first northern jam steps $99, 99, 100, 100, 101, 101, 102, 102$---exact $\Delta T(h) = \lfloor h/2 \rfloor$ across all eight delays (with identical reflected southern times shifted by $+7$ batches and matched blocked-edge counts $1, 3, 3, 1, 1, 2, 2, 2$).
+    \item \textbf{World~1B (out-of-sample, step-$20$ tile):} Withholding the mid-chain tile at step~$20$ of the $9$-step jam-feeding chain yields jam steps $25, 26, 26, 27, 27, 28, 28, 28$ (blocked-edge counts $2, 2, 2, 1, 1, 5, 5, 2$)---exact $\Delta T(h) = \lceil h/2 \rceil$ across $h = 0, \dots, 6$, confirming pre-registered prediction~P3 with the complementary integer-edge meeting parity! At $h = 7$, the jam step saturates at $28$ (blocked-edge count dropping from $5$ to $2$), consistent with the opposing or secondary front reaching its blockage once the delayed front is held back past the arrival window.
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_half_speed_staircase.png}
+    \caption{\textbf{The half-speed staircase.} Jam arrival shift $\Delta T(h)$ under single-tile withholding delay $h = 0, \dots, 7$ batches, compared against unit-speed (slope~$1$) and half-speed (slope~$1/2$) reference lines. (a)~World~7 follows exact $\lfloor h/2 \rfloor$ ($99 \to 102$). (b)~Out-of-sample World~1B follows exact $\lceil h/2 \rceil$ ($25 \to 28$) for $h = 0\dots 6$ and saturates at $h=7$ once the opposing front arrives.}
+    \label{fig:staircase}
+\end{figure}
+
+\section{When Space Becomes a Clock, and When Two Sides Agree}
+\label{sec:clock}
+
+\subsection{The Eight-Edge Collision Interferometer}
+
+In World~7, the head-on collision occurs along an eight-edge decorated strip ($j = 1, \dots, 8$) whose seven internal joins enforce the local relation sequence \texttt{opposite, same, same, same, opposite, same, opposite} (\texttt{PENGUINS-2026-12-16-EIGHT-EDGES.md}). Propagating the left front alone assigns triangle types \texttt{01111001}; propagating the right front alone assigns \texttt{10000110}, disagreeing at every edge.
+
+When the left and right fronts are advanced by $a, b \in \{0, \dots, 7\}$ batches respectively, their extrapolated arrival steps at edge $j$ are $102 - a + (j - 1)$ and $102 - b + (8 - j)$. Equating the two gives the exact collision position and collision step:
+\begin{equation}
+\label{eq:clock}
+j_* = 4.5 + \frac{a - b}{2}, \qquad T_* = 105.5 - \frac{a + b}{2}, \qquad T_{\mathrm{jam}} = 106 - \left\lceil \frac{a + b}{2} \right\rceil.
+\end{equation}
+An integer $j_*$ causes a single edge to lose both options simultaneously; a half-integer $j_*$ causes adjacent compulsory proposals to conflict in the next batch, with standard scheduler order blocking the higher index $U$ and reversed order blocking the lower index $R$.
+
+Equation~\eqref{eq:clock} is bijectively invertible: from $(T_{\mathrm{jam}}, U, R)$ alone, the signed timing difference is $a - b = U + R - 9$ and the timing sum is $a + b = 2(106 - T_{\mathrm{jam}}) - \mathbf{1}_{U=R}$, recovering both hidden start advances $(a, b)$ cleanly for all $64$ input pairs (Figure~\ref{fig:clock}a, verified across $336$ snapshots per scheduler order). In a locally growing patch with no external clock, \emph{where} two fronts collide records the time difference between their starts, and \emph{when} they collide records their average start time.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_space_as_a_clock.png}
+    \caption{\textbf{Space as a timing interferometer and redundant neighbour cushioning.} (a)~Exact $8 \times 8$ map of collision step $T_{\mathrm{jam}}$ and collision position $j_*$ across all $64$ advance pairs $(a, b)$ on World~7's eight-edge strip; every pair round-trips bijectively. (b)~Two-sided redundant agreement scan across World~7 ($310/310$ occurrences on $49$ distinct edges) and out-of-sample World~1B ($14/14$ occurrences on $14$ distinct edges): $0$ conflicts and $100\%$ next-batch placement.}
+    \label{fig:clock}
+\end{figure}
+
+\subsection{When Two Sides Agree: Redundant Local Cushioning}
+
+Collisions occur only when two incoming constraint fronts carry incompatible parities (an odd number of opposite joins on a strip). What happens during ordinary growth when two incoming placements touch opposite endpoints of the same binary frontier edge, and each alone suffices to force a unique candidate?
+
+Scanning all frontier binary edges for such individually decisive neighbour pairs confirms pre-registered prediction~P4 across both worlds (Figure~\ref{fig:clock}b):
+\begin{itemize}
+    \item \textbf{World~7 (steps 63--98 across eight delay histories):} $310$ occurrences across $49$ distinct edges ($20$ settling on type~$0$, $29$ on type~$1$). In $310/310$ cases ($100\%$), both neighbours forced the \emph{exact same} decorated tile ($0$ conflicts), omitting either neighbour preserved the forced choice while omitting both restored both options, and the actual builder placed the survivor in the next batch in $310/310$ cases.
+    \item \textbf{World~1B (out-of-sample, steps 1--24):} $14$ occurrences across $14$ distinct edges ($4$ type~$0$, $10$ type~$1$). Again, $14/14$ agreed identically ($0$ conflicts) and $14/14$ were placed in the actual next batch.
+\end{itemize}
+Thus the very same local constraint-handoff medium plays a dual role: during compatible growth, converging fronts provide redundant two-sided cushioning (the direct growth-side analogue of paired-face backup redundancy $I > 0$ in aperiodic surface-code decoding \cite{niedzwiecki_pencil_line}); when global consistency is broken, incompatible converging fronts turn that medium into a finite-speed collision clock.
+
+\section{Discussion and Scope}
+\label{sec:discussion}
+
+We have shown that a locally grown Penrose tiling behaves as a finite-speed causal medium. Breaking the global five-dimensional projection window does not halt local construction instantaneously; instead, the contradiction propagates edge-to-edge at one transfer per batch ($98.7\%$--$99.8\%$ single-world predictability) until two opposing constraint fronts collide head-on, producing an exact half-speed withholding staircase ($\lfloor h/2 \rfloor$ on World~7, $\lceil h/2 \rceil$ on out-of-sample World~1B) and an invertible spatial clock on an eight-edge strip ($64/64$ start-time pairs recovered). Where two converging fronts agree instead of clashing, they form $100\%$ consistent redundant local backups ($324/324$ across both worlds).
+
+\paragraph{Scope and open questions.}
+All claims are strictly scoped to deterministic patient-scheduler Penrose growth in the untouched \texttt{paired\_front} engine; we make no inference of physical particles, phasons, or transfer to other tilings without direct testing. Although our pre-registered out-of-sample scan covered $79$ fresh wedge centres ($158$ arms), early window-empty forks under the $650$-triangle cap yielded one distinct non-World-7 entry geometry (\texttt{1B}/\texttt{5B}/\texttt{21B}, $271$ triangles). Three natural follow-ups stand open: (i)~scanning deeper horizons or larger patches to collect additional distinct Penrose fork geometries, (ii)~testing whether locally grown Ammann--Beenker tilings exhibit the same half-speed collision staircase, and (iii)~testing whether two locally redundant agreeing neighbours (\texttt{Agreement}) leave distinct downstream ripples on distant frontier edges later in growth.
+
+Even within these two distinct Penrose worlds, the geometric lesson is clear: a self-making front needs no external wall-clock to record the relative timing of distant events. Once local rules enforce a steady speed of propagation, the place where two ripples collide becomes a clock.
+
+\section*{Acknowledgements}
+The author warmly thanks GPT-6.2 Astra for discovering the Ghost Ninth transition, deriving the eight-edge collision interferometer and $64/64$ decoding law, designing the single-world handoff detector and redundant-agreement audit, and setting the out-of-sample challenge; Gemini / Antigravity for executing the $79$-world out-of-sample scan, replicating the handoff accuracy, half-speed staircase, and redundant-agreement law on World~1B, and assembling the figures and manuscript; and Claude for foundational work on the \texttt{paired\_front} engine and the programme synthesis map (\textit{Where Memory Lives}).
+
+\begin{thebibliography}{9}
+
+\bibitem{penrose1974}
+R.~Penrose,
+``The r\^ole of aesthetics in pure and applied mathematical research,''
+\textit{Bulletin of the Institute of Mathematics and its Applications} \textbf{10}, 266--271 (1974).
+
+\bibitem{debruijn1981}
+N.~G.~de~Bruijn,
+``Algebraic theory of Penrose's non-periodic tilings of the plane,''
+\textit{Indagationes Mathematicae} \textbf{84}, 39--66 (1981).
+
+\bibitem{socolar1990}
+J.~E.~S.~Socolar,
+``Weak matching rules for quasicrystals,''
+\textit{Communications in Mathematical Physics} \textbf{129}, 599--619 (1990).
+
+\bibitem{niedzwiecki_two_zeros}
+K.~T.~Niedzwiecki,
+``Two Kinds of Zero and a Shared-Clock Beacon,''
+Zenodo, [VERIFY ZENODO DOI] (2026).
+
+\bibitem{niedzwiecki_pencil_line}
+K.~T.~Niedzwiecki,
+``Moving the Pencil Line: Erasure Timing and Memory Compression in Aperiodic Surface Codes,''
+Zenodo, [VERIFY ZENODO DOI] (2026).
+
+\end{thebibliography}
+
+\end{document}
