@@ -214,7 +214,7 @@ def make_fig3():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10.3, 4.4), dpi=300, sharey=True)
 
     for ax, dt, base_t, title, col, formula in [
-        (ax1, w7_dt, 99, "(a) World 7 (Astra, North & South Chains)", C_BLUE, "ΔT = ⌊h / 2⌋   (99 → 102)"),
+        (ax1, w7_dt, 99, "(a) World 7 (Discovery, North & South Chains)", C_BLUE, "ΔT = ⌊h / 2⌋   (99 → 102)"),
         (ax2, w1b_dt, 25, "(b) World 1B (Out-of-Sample, Step-20 Tile)", C_AMBER, "ΔT = ⌈h / 2⌉  (h=0..6), saturates at h=7"),
     ]:
         # Reference lines: slope 1 (single front) and slope 1/2 (head-on collision)
