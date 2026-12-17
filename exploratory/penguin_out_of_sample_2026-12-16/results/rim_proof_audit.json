@@ -1,0 +1,131 @@
+{
+  "part1_representatives": 20,
+  "part1_total_cases": 60,
+  "part1_unique_normals": 10,
+  "part2_star_counts_by_layer": {
+    "1": 11,
+    "2": 21,
+    "3": 21,
+    "4": 11
+  },
+  "part2_total_stars": 64,
+  "part3_all_60_cases_pass": true,
+  "part3_best_single_global_dir": "48/60",
+  "part3_normals": [
+    {
+      "normal_index": 0,
+      "n_cases": 6,
+      "valid_common_directions": [
+        0,
+        1,
+        7,
+        9
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 1,
+      "n_cases": 6,
+      "valid_common_directions": [
+        0,
+        3,
+        6,
+        7
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 2,
+      "n_cases": 6,
+      "valid_common_directions": [
+        2,
+        3,
+        6,
+        9
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 3,
+      "n_cases": 6,
+      "valid_common_directions": [
+        0,
+        2,
+        8,
+        9
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 4,
+      "n_cases": 6,
+      "valid_common_directions": [
+        0,
+        4,
+        6,
+        8
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 5,
+      "n_cases": 6,
+      "valid_common_directions": [
+        1,
+        3,
+        5,
+        9
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 6,
+      "n_cases": 6,
+      "valid_common_directions": [
+        3,
+        4,
+        5,
+        7
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 7,
+      "n_cases": 6,
+      "valid_common_directions": [
+        1,
+        4,
+        7,
+        8
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 8,
+      "n_cases": 6,
+      "valid_common_directions": [
+        1,
+        2,
+        5,
+        8
+      ],
+      "pass_flag": true
+    },
+    {
+      "normal_index": 9,
+      "n_cases": 6,
+      "valid_common_directions": [
+        2,
+        4,
+        5,
+        6
+      ],
+      "pass_flag": true
+    }
+  ],
+  "part4_synthetic_patch_faces": 250,
+  "part4_rim_faces": 95,
+  "part4_intact_exact_match": true,
+  "part4_holed_all_exposed_match": 15,
+  "part4_holed_outer_only_fail": 0
+}
