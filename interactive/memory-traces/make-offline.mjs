@@ -1,0 +1,20 @@
+// Bundle this static, dependency-free illustration into a single file for local use.
+import {readFileSync,writeFileSync} from 'node:fs'
+const read=f=>readFileSync('dist/'+f,'utf8')
+const uri=(f,type)=>'data:'+type+';base64,'+readFileSync('dist/'+f).toString('base64')
+const css=['style.css','walk.css'].map(read).join('\n')
+  .replace(/\.\/(fonts\/[\w]+\.ttf)/g,(_,name)=>uri(name,'font/ttf'))
+const js=['model','art','forest','walk-art','walk','app']
+  .map(f=>read(f+'.mjs').replace(/^import .*$/gm,'').replace(/^export /gm,''))
+  .join('\n')
+  .replaceAll('href="./pair.svg"','href="'+uri('pair.svg','image/svg+xml')+'" download="Pair-22-and-25.svg"')
+  .replaceAll('src="./pair.svg"','src="'+uri('pair.svg','image/svg+xml')+'"')
+  .replace('Open the larger drawing','Save the larger drawing')
+const html=read('index.html')
+  .replace('>Local data</span>','>Local copy</span>')
+  .replaceAll('./mark.svg',uri('mark.svg','image/svg+xml'))
+  .replace(/<link rel="stylesheet" href="\.\/style.css">\s*<link rel="stylesheet" href="\.\/walk.css">/,()=>'<style>'+css+'</style>')
+  .replace('<script type="module" src="./app.mjs"></script>',()=>'<script type="module">'+js+'</script>')
+  .replace('</body>',()=>'<template id="font-licence">'+read('fonts/OFL.txt').replaceAll('&','&amp;').replaceAll('<','&lt;')+'</template>\n</body>')
+if(/(?:src|href)="\.\//.test(html)||html.includes('url(./fonts'))throw Error('External asset reference in bundle')
+writeFileSync('Memory-Traces.html',html)

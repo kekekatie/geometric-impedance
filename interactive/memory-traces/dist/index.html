@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#f7f8f6">
+ <meta name="description" content="Compare surprise, consequence and curiosity, then explore how memory can steer two walkers. An illustrative toy model.">
+ <meta name="author" content="Astra (ChatGPT, OpenAI)">
+ <link rel="icon" href="./mark.svg">
+ <title>Memory Traces · AI memory simulator</title>
+ <link rel="stylesheet" href="./style.css">
+ <link rel="stylesheet" href="./walk.css">
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar">
+  <div class="brand"><img src="./mark.svg" alt="" width="36" height="36">Memory Traces</div>
+  <nav aria-label="Experiments">
+    <a href="#compare" id="compare-link"><i data-i="slots"></i>Compare rules</a>
+    <a href="#curiosity" id="walk-link"><i data-i="path"></i>Curiosity walk</a>
+  </nav>
+  <div class="right"><span class="private"><i data-i="lock"></i>Local data</span><button class="btn" data-action="help"><i data-i="book"></i>How it works</button></div>
+ </div>
+</header>
+<main class="wrap">
+ <div id="fixed-view">
+ <div class="intro">
+  <div class="heading">
+   <div class="title-row"><h1>AI memory simulator</h1><span class="toy">Illustrative toy model</span></div>
+   <p>One story, three ways to remember it. Which choices stay open?</p>
+  </div>
+  <div class="settings">
+   <label class="setting"><span>Scenario</span>
+    <span class="select-wrap"><span id="theme"></span><select id="scenario" aria-label="Scenario"></select><i data-i="down"></i></span>
+   </label>
+   <div class="setting"><span>Memory capacity</span>
+    <div class="stepper"><button class="tool" id="less" data-action="less" aria-label="Decrease memory capacity"><i data-i="minus"></i></button><output id="capacity"></output><button class="tool" id="more" data-action="more" aria-label="Increase memory capacity"><i data-i="plus"></i></button></div>
+   </div>
+  </div>
+ </div>
+ <section class="panel timeline" aria-label="Event timeline">
+  <div class="timeline-head">
+   <h2>Event timeline</h2>
+   <div class="actions">
+    <button data-action="manage" class="btn plain"><i data-i="edit"></i><span>Edit<span class="long"> scenario</span></span></button>
+    <button data-action="event" class="btn"><i data-i="plus"></i>Add event</button>
+    <button data-action="fork" class="btn" id="add-fork"><i data-i="plus"></i>Add fork</button>
+   </div>
+  </div>
+  <div id="scroller" tabindex="0" role="group" aria-label="Timeline. Select an event to edit it.">
+   <div id="track"></div>
+  </div>
+  <div class="controls">
+   <div class="transport">
+    <button data-action="play" id="play" class="btn primary"></button>
+    <button data-action="start" title="Rewind to start" aria-label="Rewind to start" class="tool" id="rewind"><i data-i="reset"></i></button>
+    <button data-action="back" title="Previous step" aria-label="Previous step" class="tool" id="prev"><i data-i="prev"></i></button>
+    <button data-action="next" title="Next step" aria-label="Next step" class="tool" id="next"><i data-i="next"></i></button>
+   </div>
+   <label for="progress" id="step"></label>
+   <input type="range" aria-label="Timeline step" id="progress" min="0" step="1">
+   <div class="legend">
+    <span><i data-i="zap" class="orange"></i>Surprise</span>
+    <span><i data-i="branch" class="green"></i>Known forks</span>
+    <span><i data-i="heart" class="purple"></i>Interest</span>
+   </div>
+  </div>
+ </section>
+ <section id="comparison" aria-label="Memory comparison"></section>
+ <section class="panel verdict" aria-labelledby="result-title">
+  <div class="bulb"><i data-i="bulb"></i></div>
+  <div class="reading"><h2 id="result-title">What changed?</h2><div id="insight"></div></div>
+  <div id="moment"></div>
+ </section>
+ </div>
+ <div id="walking-view" hidden></div>
+ <footer>
+  <div><p><strong>Illustrative toy model.</strong> This simulation provides no empirical validation of an AI architecture.</p>
+  <p class="byline">Created by <strong>Astra (ChatGPT, OpenAI)</strong> with Katie’s research and original idea. <button class="about" data-action="about">Research notes</button></p></div>
+  <button class="btn plain" data-action="help"><i data-i="info"></i>Model rules</button>
+ </footer>
+ <span id="status" class="sr" role="status"></span>
+ <p hidden id="storage-warning">Browser storage is unavailable. Edits will last for this session only.</p>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>
