@@ -1,0 +1,9 @@
+00001/10000 x763
+fields 60 walks 52439516 differ 46504160 equalcount 10250752 single 4694328
+gap 2 : 3700440 walks in 60 fields
+gap 3 : 971453 walks in 60 fields
+gap 4 : 763 walks in 56 fields
+gap 5 : 6771 walks in 56 fields
+gap 7 : 14562 walks in 56 fields
+gap 11 : 44 walks in 8 fields
+gap 13 : 295 walks in 23 fields

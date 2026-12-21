@@ -1,0 +1,67 @@
+cluster size 3244: 1
+bad 0
+gap 2
+   3198  same patch, 1 patches crossed, sizes 716/716
+   919  same patch, 1 patches crossed, sizes 1802/1802
+   289  same patch, 1 patches crossed, sizes 2436/2436
+   271  same patch, 1 patches crossed, sizes 2642/2642
+   216  same patch, 1 patches crossed, sizes 2468/2468
+   dist: 0.8:5032 1.2:571
+gap 3
+   1070  same patch, 1 patches crossed, sizes 716/716
+   236  same patch, 1 patches crossed, sizes 1802/1802
+   78  same patch, 1 patches crossed, sizes 2436/2436
+   66  same patch, 1 patches crossed, sizes 2642/2642
+   47  same patch, 1 patches crossed, sizes 2468/2468
+   dist: 1.2:1667
+gap 4
+   28  same patch, 1 patches crossed, sizes 3654/3654
+   18  same patch, 1 patches crossed, sizes 4132/4132
+   15  same patch, 1 patches crossed, sizes 3928/3928
+   15  same patch, 1 patches crossed, sizes 3886/3886
+   14  same patch, 1 patches crossed, sizes 3384/3384
+   dist: 1.8:221
+gap 5
+   184  same patch, 1 patches crossed, sizes 1802/1802
+   124  same patch, 1 patches crossed, sizes 3384/3384
+   123  same patch, 1 patches crossed, sizes 2694/2694
+   114  same patch, 1 patches crossed, sizes 3654/3654
+   102  same patch, 1 patches crossed, sizes 3046/3046
+   dist: 2.0:659 2.2:787
+gap 7
+   430  same patch, 1 patches crossed, sizes 1802/1802
+   299  same patch, 1 patches crossed, sizes 2694/2694
+   244  same patch, 1 patches crossed, sizes 2468/2468
+   210  same patch, 1 patches crossed, sizes 3046/3046
+   180  same patch, 1 patches crossed, sizes 3384/3384
+   dist: 2.6:2249 3.0:96
+gap 11
+   4  same patch, 1 patches crossed, sizes 3928/3928
+   4  same patch, 1 patches crossed, sizes 3886/3886
+   4  same patch, 1 patches crossed, sizes 3654/3654
+   dist: 4.3:12
+gap 13
+   17  same patch, 1 patches crossed, sizes 3654/3654
+   12  same patch, 1 patches crossed, sizes 3200/3200
+   11  same patch, 1 patches crossed, sizes 3046/3046
+   10  same patch, 1 patches crossed, sizes 3384/3384
+   9  same patch, 1 patches crossed, sizes 3244/3244
+   dist: 5.5:88
+gap 25
+   2  same patch, 1 patches crossed, sizes 4044/4044
+   dist: 10.3:2
+Which swaps could the language of single lines allow? (1w0 and 0w1 both seen)
+gap 2: 2 candidate pairs of 7 words  110 (35839662/35832062) 100 (76537858/76503477) 
+gap 3: 2 candidate pairs of 12 words  1110 (10377009/10377241) 1000 (44108413/44078382) 
+gap 4: 4 candidate pairs of 20 words  10000 (34125759/34102413) 11110 (483340/483340) 10010 (14557850/18625897) 11000 (18643389/14589162) 
+gap 5: 6 candidate pairs of 34 words  100110 (9624925/4630475) 110000 (13748931/4232578) 100000 (19204408/19189312) 100010 (4235359/13734151) 
+gap 6: 11 candidate pairs of 57 words  1110000 (3176907/2969237) 1100110 (4911637/2392860) 1000110 (2976467/3163109) 1110010 (2382747/4905590) 
+gap 7: 16 candidate pairs of 94 words  10010010 (3071207/3830227) 10001110 (1226348/443016) 10001000 (3419308/7116974) 10011000 (5260126/5237560) 
+gap 8: 26 candidate pairs of 157 words  111100000 (219079/1110880) 100000000 (2286305/2282094) 100001110 (1106138/218609) 100011000 (1732077/4100635) 
+gap 9: 44 candidate pairs of 264 words  1001100010 (62718/882278) 1001001000 (2031477/2030781) 1100010010 (203103/184744) 1110010010 (896325/442676) 
+gap 10: 72 candidate pairs of 436 words  11110000110 (22343/125280) 11110000010 (42944/168921) 11110000000 (70645/355168) 11001100010 (61312/372252) 
+gap 11: 114 candidate pairs of 719 words  111001100010 (9820/340221) 100110001000 (62718/203755) 110001100010 (50893/50782) 110010000000 (14113/612708) 
+gap 12: 184 candidate pairs of 1175 words  1000000000010 (7954/285371) 1100001000110 (30822/44925) 1001100010000 (13400/64836) 1111000001000 (24622/244130) 
+gap 13: 271 candidate pairs of 1864 words  11100000010010 (433/82804) 10000001000000 (956/61366) 11000110000000 (2461/6956) 10011100000010 (4440/183625) 
+gap 14: 410 candidate pairs of 2872 words  110001000001110 (1991/1833) 110010011000110 (1995/47837) 111001100010000 (1739/38412) 111100000100110 (6126/78510) 
+gap 15: 551 candidate pairs of 4295 words  1110000100110010 (1817/17363) 1000110000000010 (259/103982) 1100010000111000 (1061/62309) 1111000010001000 (4793/9423) 
