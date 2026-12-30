@@ -1,0 +1,56 @@
+{
+  "selected": 48,
+  "wrong_status": {
+    "blocked": 39,
+    "incompatible compulsory batch": 8,
+    "choice required": 1
+  },
+  "correct_status": {
+    "choice required": 45,
+    "horizon": 3
+  },
+  "widths": {
+    "1": 5,
+    "9": 3,
+    "8": 5,
+    "5": 10,
+    "11": 1,
+    "10": 3,
+    "4": 6,
+    "15": 1,
+    "7": 9,
+    "13": 1,
+    "6": 3
+  },
+  "delays": {
+    "0": 21,
+    "9": 2,
+    "6": 2,
+    "8": 2,
+    "15": 1,
+    "2": 8,
+    "1": 7,
+    "11": 1,
+    "17": 1,
+    "14": 2
+  },
+  "rho_events": 0.7083152392738529,
+  "bootstrap_interval": [
+    0.5068642342604787,
+    0.8539719321336084
+  ],
+  "early_thresholds": {
+    "0": {
+      "n": 21,
+      "rho_width_detected": -0.6354765450302432
+    },
+    "2": {
+      "n": 36,
+      "rho_width_detected": -0.6315439597525525
+    },
+    "5": {
+      "n": 36,
+      "rho_width_detected": -0.6315439597525525
+    }
+  }
+}

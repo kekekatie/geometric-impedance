@@ -1,0 +1,145 @@
+fork,width,schedule,outcome,completed_batches,total_new_tiles,radius1,radius2,radius3
+0,1,full,blocked,0,0,0,0,0
+0,1,half,blocked,0,0,0,0,0
+0,1,reverse,blocked,0,0,0,0,0
+1,9,full,blocked,9,107,5,24,47
+1,9,half,blocked,10,76,4,22,44
+1,9,reverse,blocked,15,104,5,22,41
+2,8,full,incompatible compulsory batch,6,74,5,24,45
+2,8,half,incompatible compulsory batch,9,61,4,21,35
+2,8,reverse,incompatible compulsory batch,10,66,5,24,43
+3,5,full,blocked,0,0,0,0,0
+3,5,half,blocked,0,0,0,0,0
+3,5,reverse,blocked,0,0,0,0,0
+4,11,full,blocked,6,72,2,8,20
+4,11,half,blocked,15,88,2,8,20
+4,11,reverse,blocked,8,54,2,8,20
+5,14,full,choice required,5,23,3,7,11
+5,14,half,choice required,8,23,3,7,11
+5,14,reverse,choice required,9,23,3,7,11
+6,9,full,blocked,8,108,5,23,41
+6,9,half,blocked,18,126,5,23,45
+6,9,reverse,incompatible compulsory batch,19,120,5,22,41
+7,9,full,blocked,8,105,5,24,57
+7,9,half,blocked,9,74,4,21,42
+7,9,reverse,blocked,20,136,5,23,54
+8,10,full,blocked,15,153,5,22,45
+8,10,half,blocked,39,167,5,23,48
+8,10,reverse,blocked,25,129,5,21,44
+9,4,full,blocked,0,0,0,0,0
+9,4,half,blocked,0,0,0,0,0
+9,4,reverse,blocked,0,0,0,0,0
+10,8,full,blocked,2,21,2,8,11
+10,8,half,incompatible compulsory batch,2,12,2,6,7
+10,8,reverse,blocked,4,20,1,8,10
+11,1,full,blocked,0,0,0,0,0
+11,1,half,blocked,0,0,0,0,0
+11,1,reverse,blocked,0,0,0,0,0
+12,8,full,blocked,2,30,4,12,17
+12,8,half,incompatible compulsory batch,3,25,2,9,12
+12,8,reverse,blocked,3,24,1,6,11
+13,5,full,blocked,0,0,0,0,0
+13,5,half,blocked,0,0,0,0,0
+13,5,reverse,blocked,0,0,0,0,0
+14,5,full,blocked,1,10,2,5,7
+14,5,half,blocked,1,5,0,3,3
+14,5,reverse,incompatible compulsory batch,1,5,2,2,4
+15,15,full,incompatible compulsory batch,0,0,0,0,0
+15,15,half,incompatible compulsory batch,0,0,0,0,0
+15,15,reverse,incompatible compulsory batch,0,0,0,0,0
+16,7,full,incompatible compulsory batch,0,0,0,0,0
+16,7,half,incompatible compulsory batch,0,0,0,0,0
+16,7,reverse,incompatible compulsory batch,0,0,0,0,0
+17,7,full,incompatible compulsory batch,1,13,2,3,3
+17,7,half,blocked,2,14,1,3,4
+17,7,reverse,blocked,2,14,2,4,4
+18,1,full,blocked,0,0,0,0,0
+18,1,half,blocked,0,0,0,0,0
+18,1,reverse,blocked,0,0,0,0,0
+19,10,full,blocked,11,107,5,23,41
+19,10,half,blocked,20,97,3,13,23
+19,10,reverse,blocked,26,119,5,24,48
+20,13,full,blocked,9,52,4,13,20
+20,13,half,incompatible compulsory batch,20,62,4,16,29
+20,13,reverse,blocked,13,67,4,17,28
+21,5,full,blocked,1,16,3,4,8
+21,5,half,blocked,1,8,1,2,5
+21,5,reverse,incompatible compulsory batch,2,17,4,5,6
+22,6,full,blocked,2,21,5,12,12
+22,6,half,blocked,8,43,4,14,25
+22,6,reverse,blocked,2,11,2,7,7
+23,8,full,blocked,17,155,5,24,47
+23,8,half,blocked,21,138,5,21,39
+23,8,reverse,blocked,29,141,5,24,45
+24,7,full,incompatible compulsory batch,1,15,3,6,8
+24,7,half,blocked,8,57,5,17,31
+24,7,reverse,incompatible compulsory batch,1,8,0,2,4
+25,1,full,blocked,0,0,0,0,0
+25,1,half,blocked,0,0,0,0,0
+25,1,reverse,blocked,0,0,0,0,0
+26,6,full,blocked,2,32,5,13,16
+26,6,half,incompatible compulsory batch,2,16,4,8,8
+26,6,reverse,incompatible compulsory batch,2,17,3,6,9
+27,7,full,blocked,1,14,2,5,5
+27,7,half,incompatible compulsory batch,1,7,1,4,4
+27,7,reverse,incompatible compulsory batch,1,7,1,1,1
+28,4,full,blocked,0,0,0,0,0
+28,4,half,blocked,0,0,0,0,0
+28,4,reverse,blocked,0,0,0,0,0
+29,7,full,incompatible compulsory batch,0,0,0,0,0
+29,7,half,incompatible compulsory batch,0,0,0,0,0
+29,7,reverse,incompatible compulsory batch,0,0,0,0,0
+30,4,full,blocked,0,0,0,0,0
+30,4,half,blocked,0,0,0,0,0
+30,4,reverse,blocked,0,0,0,0,0
+31,8,full,incompatible compulsory batch,0,0,0,0,0
+31,8,half,incompatible compulsory batch,0,0,0,0,0
+31,8,reverse,incompatible compulsory batch,0,0,0,0,0
+32,5,full,blocked,0,0,0,0,0
+32,5,half,blocked,0,0,0,0,0
+32,5,reverse,blocked,0,0,0,0,0
+33,7,full,blocked,14,139,5,24,47
+33,7,half,blocked,25,118,5,24,49
+33,7,reverse,blocked,25,114,5,23,44
+34,4,full,blocked,0,0,0,0,0
+34,4,half,blocked,0,0,0,0,0
+34,4,reverse,blocked,0,0,0,0,0
+35,5,full,blocked,0,0,0,0,0
+35,5,half,blocked,0,0,0,0,0
+35,5,reverse,blocked,0,0,0,0,0
+36,6,full,blocked,2,24,1,3,8
+36,6,half,incompatible compulsory batch,3,18,1,3,5
+36,6,reverse,blocked,2,13,0,2,4
+37,5,full,blocked,1,12,1,4,6
+37,5,half,blocked,3,21,0,2,6
+37,5,reverse,blocked,1,6,1,3,4
+38,7,full,blocked,14,142,5,24,47
+38,7,half,blocked,29,163,5,25,50
+38,7,reverse,incompatible compulsory batch,41,172,5,25,49
+39,10,full,blocked,2,23,5,12,15
+39,10,half,blocked,2,12,1,4,6
+39,10,reverse,blocked,10,56,5,17,28
+40,5,full,blocked,0,0,0,0,0
+40,5,half,blocked,0,0,0,0,0
+40,5,reverse,blocked,0,0,0,0,0
+41,4,full,blocked,0,0,0,0,0
+41,4,half,blocked,0,0,0,0,0
+41,4,reverse,blocked,0,0,0,0,0
+42,7,full,incompatible compulsory batch,2,21,2,4,8
+42,7,half,incompatible compulsory batch,4,25,2,3,10
+42,7,reverse,incompatible compulsory batch,2,10,2,4,6
+43,5,full,blocked,2,31,5,13,16
+43,5,half,blocked,3,21,3,7,9
+43,5,reverse,incompatible compulsory batch,5,39,3,14,18
+44,1,full,blocked,0,0,0,0,0
+44,1,half,blocked,0,0,0,0,0
+44,1,reverse,blocked,0,0,0,0,0
+45,7,full,blocked,1,10,2,5,6
+45,7,half,incompatible compulsory batch,1,5,2,3,3
+45,7,reverse,blocked,1,5,0,2,3
+46,5,full,blocked,0,0,0,0,0
+46,5,half,blocked,0,0,0,0,0
+46,5,reverse,blocked,0,0,0,0,0
+47,4,full,blocked,0,0,0,0,0
+47,4,half,blocked,0,0,0,0,0
+47,4,reverse,blocked,0,0,0,0,0

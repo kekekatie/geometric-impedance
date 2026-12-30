@@ -1,0 +1,25 @@
+full outcomes Counter({'blocked': 39, 'incompatible compulsory batch': 8, 'choice required': 1})
+deep steps 26 0.32220517323674974 [-0.08363034  0.64943292]
+deep near 26 0.24135460021266622 [-0.134102    0.59017898]
+half outcomes Counter({'blocked': 34, 'incompatible compulsory batch': 13, 'choice required': 1})
+deep steps 26 0.27822943220778334 [-0.13103617  0.65019133]
+deep near 26 0.1823754673181918 [-0.20663277  0.54722503]
+active False steps 47 medians 1.0 1.0 paired delta,abs 0.0 0.0 range 0 24 lower equal higher 0 28 19
+active False 0 47 medians 2.0 1.0 paired delta,abs 0.0 0.0 range -4 2 lower equal higher 14 32 1
+active False 1 47 medians 4.0 3.0 paired delta,abs 0.0 0.0 range -10 11 lower equal higher 16 26 5
+active False 2 47 medians 6.0 4.0 paired delta,abs 0.0 1.0 range -18 23 lower equal higher 15 23 9
+active True steps 26 medians 2.0 6.0 paired delta,abs 1.5 1.5 range 0 24 lower equal higher 0 7 19
+active True 0 26 medians 4.5 3.0 paired delta,abs -1.0 1.0 range -4 2 lower equal higher 14 11 1
+active True 1 26 medians 12.0 8.5 paired delta,abs -2.0 2.0 range -10 11 lower equal higher 16 5 5
+active True 2 26 medians 16.0 16.0 paired delta,abs -3.0 4.0 range -18 23 lower equal higher 15 2 9
+reverse outcomes Counter({'blocked': 33, 'incompatible compulsory batch': 14, 'choice required': 1})
+deep steps 26 0.36708517185942363 [-0.01899015  0.69694359]
+deep near 26 0.32295846666803624 [-0.07269845  0.63530052]
+active False steps 47 medians 1.0 1.0 paired delta,abs 0.0 0.0 range 0 27 lower equal higher 0 30 17
+active False 0 47 medians 2.0 0.0 paired delta,abs 0.0 0.0 range -3 1 lower equal higher 9 37 1
+active False 1 47 medians 4.0 2.0 paired delta,abs 0.0 0.0 range -7 5 lower equal higher 14 26 7
+active False 2 47 medians 6.0 4.0 paired delta,abs 0.0 1.0 range -7 13 lower equal higher 18 23 6
+active True steps 26 medians 2.0 4.5 paired delta,abs 2.0 2.0 range 0 27 lower equal higher 0 9 17
+active True 0 26 medians 4.5 3.0 paired delta,abs 0.0 0.0 range -3 1 lower equal higher 9 16 1
+active True 1 26 medians 12.0 8.0 paired delta,abs -1.0 1.0 range -7 5 lower equal higher 14 5 7
+active True 2 26 medians 16.0 14.5 paired delta,abs -2.0 3.0 range -7 13 lower equal higher 18 2 6

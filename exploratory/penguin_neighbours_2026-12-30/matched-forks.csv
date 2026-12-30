@@ -1,0 +1,49 @@
+fork,width,original,result,nearby_each,minimum_trigger,common_outside,mode,base_size,warning
+0,1,blocked,already warned,,,,,,
+1,9,blocked,matched,1,1,0,half,87,blocked
+2,8,incompatible compulsory batch,no matched witness,,,,,,
+3,5,blocked,already warned,,,,,,
+4,11,blocked,no matched witness,,,,,,
+5,14,choice required,no matched witness,,,,,,
+6,9,blocked,no matched witness,,,,,,
+7,9,blocked,no matched witness,,,,,,
+8,10,blocked,no matched witness,,,,,,
+9,4,blocked,already warned,,,,,,
+10,8,blocked,matched,1,1,0,reverse,33,blocked
+11,1,blocked,already warned,,,,,,
+12,8,blocked,matched,1,1,0,full,33,collision
+13,5,blocked,already warned,,,,,,
+14,5,blocked,matched,1,1,0,full,17,collision
+15,15,incompatible compulsory batch,already warned,,,,,,
+16,7,incompatible compulsory batch,already warned,,,,,,
+17,7,incompatible compulsory batch,matched,1,1,0,half,24,collision
+18,1,blocked,already warned,,,,,,
+19,10,blocked,no matched witness,,,,,,
+20,13,blocked,no matched witness,,,,,,
+21,5,blocked,matched,1,1,0,full,17,collision
+22,6,blocked,matched,1,1,0,reverse,22,collision
+23,8,blocked,no matched witness,,,,,,
+24,7,incompatible compulsory batch,matched,1,1,0,half,57,collision
+25,1,blocked,already warned,,,,,,
+26,6,blocked,matched,1,1,0,half,25,collision
+27,7,blocked,matched,1,1,0,full,17,collision
+28,4,blocked,already warned,,,,,,
+29,7,incompatible compulsory batch,already warned,,,,,,
+30,4,blocked,already warned,,,,,,
+31,8,incompatible compulsory batch,already warned,,,,,,
+32,5,blocked,already warned,,,,,,
+33,7,blocked,no matched witness,,,,,,
+34,4,blocked,already warned,,,,,,
+35,5,blocked,already warned,,,,,,
+36,6,blocked,matched,1,1,0,reverse,23,collision
+37,5,blocked,matched,1,1,0,full,17,blocked
+38,7,blocked,no matched witness,,,,,,
+39,10,blocked,matched,1,1,4,half,22,collision
+40,5,blocked,already warned,,,,,,
+41,4,blocked,already warned,,,,,,
+42,7,incompatible compulsory batch,matched,1,1,6,half,35,collision
+43,5,blocked,matched,1,1,0,full,29,collision
+44,1,blocked,already warned,,,,,,
+45,7,blocked,matched,1,1,0,full,17,collision
+46,5,blocked,already warned,,,,,,
+47,4,blocked,already warned,,,,,,
