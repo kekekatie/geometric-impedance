@@ -1,0 +1,216 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\title{\textbf{Space Catches What Time Misses: Dimensional Constraint Closure and Nonlocal Decision Ribbons in Growing Penrose Tilings}}
+\author{K.~T.~Niedzwiecki \\ \small Independent Researcher, South Australia \\ \small \texttt{niedzkatie@gmail.com}}
+\date{January 2027}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+When an aperiodic tiling grows locally tile by tile, how does a global geometric contradiction become visible, and how far apart on an unfinished boundary can two separate choices secretly be the same decision? Using exact five-dimensional integer lifts and deterministic local Penrose accretion, we establish three results. First, \emph{dimensional constraint closure}: laying a locally legal but globally forbidden thin triangle at crossing~$16$ along a one-dimensional strip (Walk~A) never jams in one dimension ($16/16$ random continuations reach crossing~$100$, adding $84$ tiles with $0$ jams), whereas filling compulsory two-dimensional side neighbours around the rim squeezes two exposed edges from opposite endpoints to empty menus in just $2$ waves ($48$ tiles, $0$ physical aliases), while the valid thick sibling grows cleanly for $11$ waves ($138$ tiles). Second, \emph{pre-growth rim prediction (``two pencil circles'')}: reconstructing relative integer addresses from the unfinished rim alone predicts every zero-window jam before growth ($3/3$ jammed within $1$--$2$ scans; $0/21$ viable options jammed) and identifies pairs of separate viable rim edges that partition the backstage five-dimensional admissibility window identically; when grown, every predicted same-partition pair traces the exact same conflict-ribbon footprint ($141/141$, $80/80$, $82/82$ shared tiles), whereas control pairs with identical golden-ratio split proportions ($0.618/0.382$ or $0.236/0.764$) but different cuts trace completely disjoint ribbons ($0/282$, $0/162$, $0/164$). Third, \emph{organic growth sculpts long-range nonlocal corridors}: artificial cookie-cutter patches never produced distant same-partition pairs at separation $\ge 8$ tile sides ($0/32$ round disks, $0/64$ generic straight cuts, $0/64$ ribbon-aligned straight cuts; $0/160$ combined), whereas ordinary grown rims naturally produced pairs $21.9$--$23.6$ tile sides apart ($3/4$ grown patches). Continuing compulsory growth past wave~$32$ shows that the shorter ribbon catches the longer ribbon's wave-$32$ tip by wave~$38$ ($233$ vs.\ $238$ tiles) and converges to an exact $238/238$ tile-for-tile match by wave~$40$, remaining identical through scan~$134$ (with all three constructed seam-cut controls likewise converging to exact $393/393$, $393/393$, and $389/389$ matches).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+In a cut-and-project Penrose tiling \cite{penrose1974,debruijn1981}, global consistency is enforced by a hidden five-dimensional acceptance window in perpendicular space. When a patch instead grows incrementally from the inside under purely local matching rules \cite{socolar1990}, the builder sees only the triangles touching its active rim. In our preceding work \cite{niedzwiecki_space_clock}, we showed that losing the global window on a growing Penrose patch does not halt local growth immediately; instead, constraints propagate edge-to-edge at one transfer per batch until two opposing fronts collide head-on in a half-speed staircase.
+
+That result left three deeper structural questions open:
+\begin{enumerate}
+    \item \textbf{Does one dimension suffice to detect a global error, or does constraint closure require a second spatial dimension?} If a forbidden choice is laid along a one-dimensional strip, can sequential growth in time alone catch it, or must two-dimensional side accretion close loops around the rim?
+    \item \textbf{Can an unfinished rim predict both imminent jams and coupled remote decisions before a single branch is grown?} In particular, if two separate viable edges on a rim partition the five-dimensional admissibility window in the exact same way, do they generate the exact same physical disagreement ribbon?
+    \item \textbf{Why do long-range coupled edges appear on naturally grown patches when they fail to appear on simple geometric cuts?} And when two distant rim edges ($> 20$ tile sides apart) share the same backstage cut, do their ribbons merely overlap or converge to the exact same decorated tile set?
+\end{enumerate}
+
+Following strict epistemic separation between proved lattice measurements and broader conceptual remarks, Sections~\ref{sec:closure}--\ref{sec:corridors} report the exact deterministic Penrose experiments, and Section~\ref{sec:discussion} states their scope and relation to self-making frontiers.
+
+\section{1D Time vs.\ 2D Space: Dimensional Constraint Closure}
+\label{sec:closure}
+
+To separate sequential propagation along a one-dimensional strip from two-dimensional lateral closure, we test a controlled single-tile error on Walk~A (\texttt{outputs/one-change/accretion.py}, \texttt{accretion-results.json}, \texttt{collision-check.json}). Starting from the valid $15$-tile prefix of Walk~A, crossing~$16$ admits two locally legal decorated triangles: the globally extendable thick tile (\texttt{good}, $16$ tiles) and a locally legal, globally forbidden thin tile (\texttt{bad}, $16$ tiles).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_dimensional_closure.png}
+    \caption{\textbf{Dimensional constraint closure on Walk~A.} (a)~Under two-dimensional compulsory side-fill accretion, the wrong thin tile at crossing~$16$ jams in just $2$ waves ($48$ tiles, $2$ empty-menu edges), whereas its valid thick sibling runs cleanly for $11$ waves ($138$ tiles, $0$ jams) until a free choice is required. On a lone 1D strip, $16/16$ random continuations of the exact same wrong seed reach crossing~$100$ ($+84$ tiles, $0$ jams). (b)~Exact 2D projection of the wave-$2$ blocked patch ($48$ tiles, $0$ physical aliases), highlighting the wrong thin tile at A16 (red) and the two exposed edges squeezed to empty menus from opposite endpoints (burgundy).}
+    \label{fig:closure}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Dimensional constraint closure on Walk~A (crossing~16): 1D strip continuation vs.\ 2D compulsory side-fill accretion.}
+\label{tab:closure}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Regime & Seed Size & Final Tiles & Waves / Crossings & Blocked Edges & Outcome \\
+\midrule
+Wrong thin A16 (1D strip, 16 seeds) & 16 & 100 & $+84$ crossings & 0 & $16/16$ reached crossing 100 \\
+Wrong thin A16 (2D side-fill) & 16 & 48 & 2 waves & 2 & Blocked (empty menus) \\
+Correct thick A16 (2D side-fill) & 16 & 138 & 11 waves & 0 & Clean (choice required) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As Table~\ref{tab:closure} and Figure~\ref{fig:closure} show, the contrast between one and two dimensions is total:
+\begin{itemize}
+    \item \textbf{On a lone 1D strip:} All $16/16$ seeded random continuations from the wrong thin tile at crossing~$16$ reached crossing~$100$ ($+84$ additional tiles, $0$ jams, $0$ vertex failures). Sequential 1D evolution in time alone never closes a cycle around the error.
+    \item \textbf{Under 2D compulsory side-fill accretion:} Allowing forced side neighbours to fill around the rim catches the mistake in just $2$ waves: wave~$0$ has $16$ tiles ($15$ forced), wave~$1$ reaches $31$ tiles ($17$ forced), and wave~$2$ reaches $48$ tiles with $2$ blocked rim edges (\texttt{collision-check.json}: mesh cycle rank grows $16 \to 31 \to 48$ with $0$ cycle residual and $0$ physical aliases). On both blocked edges, every locally candidate triangle is rejected by at least one endpoint star, squeezing the edge from opposite ends to an empty menu.
+    \item \textbf{Valid sibling control:} Starting from the correct thick tile at A16 under the exact same 2D side-fill rule runs for $11$ waves to $138$ tiles ($36$ rim edges, $0$ blocked edges) before halting cleanly at a genuine free choice.
+\end{itemize}
+In short, space catches what time alone misses: lateral 2D accretion closes cycles around the rim that turn an invisible 1D defect into a local two-endpoint squeeze within two waves.
+
+\section{Pre-Growth Rim Prediction (``Two Pencil Circles'')}
+\label{sec:pencil}
+
+We next ask how much of a patch's future is readable from its unfinished rim alone, \emph{before} growing any candidate branch (\texttt{outputs/pencil-circles/protocol.md}, \texttt{options.csv}, \texttt{calls.csv}). On four fresh centres from the reference tiling (shuffled with seed \texttt{701901}, grown for $18$ patient-scheduler rounds), we reconstruct relative five-dimensional integer addresses strictly from the triangles owning exposed rim edges (joining only at shared vertices), compute each candidate option's fractional area share of the rim's five-dimensional admissibility window, and freeze two pre-growth predictions before opening any branch:
+\begin{enumerate}
+    \item \textbf{Zero-share jam call:} Any locally legal candidate leaving $\le 10^{-8}$ of the rim window area is predicted to jam under compulsory growth; candidates with positive share are predicted to remain viable.
+    \item \textbf{Same-partition ribbon call:} Two separate viable rim edges $A$ and $B$ whose two options partition the rim window identically (up to swapping option labels, cross-intersection $\le 10^{-8}$) are predicted to generate the exact same physical conflict-ribbon footprint when each option is grown for up to $32$ compulsory waves. Each pair is matched against a control edge $C$ with a different window partition (in fact carrying the \emph{same} numerical golden-ratio split proportions: $0.618/0.382$ on Patches~1--2, and $0.236/0.764$ on Patch~3).
+\end{enumerate}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_two_pencil_circles.png}
+    \caption{\textbf{Pre-growth rim predictions (``two pencil circles'').} (a)~Reconstructing relative addresses from the unfinished rim alone predicts $3/3$ zero-share jams (hitting at scans $1$, $1$, and $2$) with $0/21$ jams among positive-share viable moves. (b)~Pairs of rim edges predicted to share the same backstage window partition ($A$ vs.\ $B$) trace $100\%$ identical conflict-ribbon footprints ($141/141$, $80/80$, $82/82$ tiles), while control edges with the same split proportions but a different backstage cut ($A$ vs.\ $C$) share $0\%$ ($0/282$, $0/162$, $0/164$).}
+    \label{fig:pencil}
+\end{figure}
+
+Every pre-growth prediction succeeded cleanly (Figure~\ref{fig:pencil}):
+\begin{itemize}
+    \item \textbf{Zero-share jam accuracy:} $3/3$ zero-share options jammed within $1$--$2$ scans (Patch~0 edge~Z option~0 at scan~$1$; Patch~1 edge~Z option~1 at scan~$1$; Patch~3 edge~Z option~0 at scan~$2$). Among the $21$ viable options with positive rim share, $0/21$ jammed within the $32$-wave horizon.
+    \item \textbf{Exact ribbon matching:} Across Patches~1, 2, and 3, all $3/3$ predicted same-partition pairs $(A, B)$ produced $100\%$ identical, single-component conflict footprints ($141/141$, $80/80$, and $82/82$ shared decorated tiles). All $3/3$ matched-proportion controls $(A, C)$ produced completely disjoint ribbons ($0/282$, $0/162$, and $0/164$ shared tiles).
+\end{itemize}
+Thus the split \emph{proportion} alone does not couple two rim edges; what couples them is sharing the exact same hyperplane cut across the five-dimensional admissibility window.
+
+\section{Organic Growth Sculpts Long-Range Nonlocal Corridors}
+\label{sec:corridors}
+
+The matched pairs in Section~\ref{sec:pencil} were selected by proximity. Can two rim edges that share the exact same backstage window partition sit \emph{far apart} across a patch (Euclidean midpoint separation $\ge 8$ rhombus side lengths)? To test whether long-range nonlocal corridors are generic geometric artifacts or a specific product of organic growth, we screened five distinct patch families using the exact same rim-only partition test and $\ge 8$-side cutoff (Table~\ref{tab:screening}, Figure~\ref{fig:catchup}a):
+
+\begin{table}[t]
+\centering
+\caption{Screening for distant same-partition rim pairs ($\ge 8$ rhombus sides apart) across artificial cuts vs.\ ordinary grown rims.}
+\label{tab:screening}
+\small
+\begin{tabular}{@{}llrrl@{}}
+\toprule
+Experiment & Patch Family & Screened & Qualified ($\ge 8$ sides) & Observed Separation \\
+\midrule
+\texttt{distant-circles} & Radius-9 round disks (cookie-cutter) & 32 & \textbf{0} & --- \\
+\texttt{distant-straight} & Generic straight half-plane cuts & 64 & \textbf{0} & --- \\
+\texttt{distant-aligned} & Ribbon-aligned straight cuts & 64 & \textbf{0} & --- \\
+\midrule
+\texttt{distant-grown} & Ordinary grown rims (30 rounds) & 4 & \textbf{3} & $21.9$, $23.6$, $21.9$ sides \\
+\texttt{distant-cut} & Constructed window-reflection cuts$^*$ & 3 & \textbf{3} & $15.5$, $9.0$, $26.1$ sides \\
+\bottomrule
+\multicolumn{5}{@{}l@{}}{\footnotesize $^*$Deliberately engineered static seam cuts (reflecting the window centre across its longest side) used as controls; selected examples do not estimate natural frequency.}
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_nonlocal_ribbons.png}
+    \caption{\textbf{Long-range nonlocal decision ribbons on organically grown Penrose rims (\texttt{distant-grown}).} Three naturally grown patches with same-partition edge pairs $(A, B)$ separated by $21.9$, $23.6$, and $21.9$ rhombus sides. Middle column: at wave~$32$, $A$ and $B$ trace the exact same purple conflict corridor ($197/224$, $197/238$, and $197/224$ shared tiles, with the shorter footprint sitting entirely inside the longer one). Right column: control edges $C$ with identical golden-ratio split proportions ($0.382/0.618$) trace completely disjoint ribbons ($0/408$, $0/461$, and $0/316$ shared tiles).}
+    \label{fig:ribbons}
+\end{figure}
+
+The screening contrast is decisive: **0 of 160 artificial cookie-cutter patches** ($0/32$ round disks, $0/64$ generic straight cuts, $0/64$ aligned straight cuts) contained a distant same-partition pair at $\ge 8$ tile sides. By contrast, **3 of 4 ordinary grown patches** (\texttt{distant-grown}) naturally sculpted matching pairs separated by **$21.87$, $23.58$, and $21.87$ tile sides** (Figure~\ref{fig:ribbons}). On all three grown patches, $A$ and $B$ traced the same purple disagreement ribbon across the entire rim ($197$ of $224$, $197$ of $238$, and $197$ of $224$ conflict tiles shared at wave~$32$), while same-proportion controls $A$ vs.\ $C$ shared **$0$ tiles** ($0/408$, $0/461$, $0/316$).
+
+\subsection{Complete Ribbon Catch-Up Beyond Wave 32}
+
+At wave~$32$ on grown patch~1 (\texttt{grown-1}), $A$'s $197$-tile conflict footprint sat completely inside $B$'s $224$-tile footprint ($0$ $A$-only tiles, $27$ $B$-only tip tiles). Was that $27$-tile discrepancy a permanent geometric difference, or simply a head start because $B$ sat closer to one end of the corridor?
+
+Extending compulsory growth past wave~$32$ (\texttt{outputs/distant-catchup/summary.json}, \texttt{grown-1.csv}; Figure~\ref{fig:catchup}b and Table~\ref{tab:catchup}) settles the question completely:
+\begin{itemize}
+    \item On \texttt{grown-1}, $A$ catches $B$'s entire wave-$32$ tip at **wave~$38$** ($233$ vs.\ $238$ tiles, $0$ wave-$32$ $B$ tiles still missing from $A$) and reaches an **exact $238/238$ tile-for-tile match at wave~$40$** ($0$ $A$-only, $0$ $B$-only), remaining identical through scan~$134$.
+    \item All three grown runs (\texttt{grown-1}, \texttt{grown-2}, \texttt{grown-3}) converge to exact **$238/238$** matches by wave~$40$ and stay identical through scans $133$--$134$.
+    \item All three constructed seam-cut controls (\texttt{cut-0}, \texttt{cut-1}, \texttt{cut-2}) likewise converge to exact tile-for-tile matches: $393/393$ (settled from wave~$47$ through $242$), $393/393$ (settled from wave~$101$ through $238$), and $389/389$ (settled from wave~$179$ through $196$).
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_catchup_and_screening.png}
+    \caption{\textbf{Organic growth vs.\ artificial cuts, and exact ribbon catch-up.} (a)~Artificial cookie-cutter patches yield $0/160$ distant pairs ($\ge 8$ sides), whereas ordinary grown rims yield $3/4$ pairs at $21.9$--$23.6$ sides. (b)~On \texttt{grown-1}, starting at $A$ ($197$ tiles at wave~$32$) catches $B$'s wave-$32$ tip at wave~$38$ ($233$ vs.\ $238$) and locks into an exact $238/238$ tile-for-tile match at wave~$40$, persisting unchanged through scan~$134$.}
+    \label{fig:catchup}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Exact ribbon catch-up across all three grown patches and three constructed seam-cut controls (\texttt{distant-catchup/summary.json}).}
+\label{tab:catchup}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Run & Shorter at Wave 32 & Caught Old Tip & First Equal & Settled Through End & Final Wave & Exact Final Match \\
+\midrule
+\texttt{grown-1} & A (197 vs.\ 224) & wave 38 & wave 40 & wave 40 & 134 & \textbf{238 / 238} \\
+\texttt{grown-2} & B (197 vs.\ 238) & wave 40 & wave 40 & wave 40 & 133 & \textbf{238 / 238} \\
+\texttt{grown-3} & B (197 vs.\ 224) & wave 38 & wave 40 & wave 40 & 134 & \textbf{238 / 238} \\
+\midrule
+\texttt{cut-0} & B & wave 36 & wave 40 & wave 47 & 242 & \textbf{393 / 393} \\
+\texttt{cut-1} & A & wave 33 & wave 36 & wave 101 & 238 & \textbf{393 / 393} \\
+\texttt{cut-2} & A & wave 41 & wave 41 & wave 179 & 196 & \textbf{389 / 389} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion and Scope}
+\label{sec:discussion}
+
+Taken together, these three experiments reveal a clean geometric division of labour on a growing Penrose front:
+\begin{enumerate}
+    \item \textbf{Space closes what time leaves open:} Along a 1D strip, a globally forbidden placement can propagate indefinitely ($16/16$ to crossing~$100$) without local contradiction. Opening a second spatial dimension lets compulsory side neighbours wrap around the rim and squeeze exposed edges from opposite endpoints, catching the defect in $2$ waves ($48$ tiles).
+    \item \textbf{The rim carries the backstage cut:} Without inspecting the buried interior, relative five-dimensional addresses reconstructed along the unfinished rim alone predict both imminent jams ($3/3$ vs.\ $0/21$) and which distant rim edges correspond to the same backstage decision ($3/3$ exact matches vs.\ $0/3$ matched-proportion controls).
+    \item \textbf{Growth itself sculpts nonlocal corridors:} Uniform cookie-cutter cuts miss these long-range couplings ($0/160$), because ordinary forced accretion naturally carves the rim along Conway-worm corridors that expose two ends of the same five-dimensional hyperplane cut more than $20$ tile sides apart. Initiating a choice at either end produces the exact same decorated $238$-tile ribbon once both tips finish propagating.
+\end{enumerate}
+
+\paragraph{Epistemic scope.}
+All quantitative claims above are exact measurements on deterministic local Penrose accretion with exact five-dimensional integer lifts; the selected distance panels (\texttt{distant-grown}, \texttt{distant-cut}, \texttt{pencil-circles}) establish existence, mechanism, and exact convergence rather than asymptotic population prevalence across infinite tilings. While the phenomenon---two distant boundary sites coupled by a shared backstage constraint and tracing an identical physical corridor---offers a vivid geometric laboratory for thinking about nonlocal correlation and self-making frontiers, we make no claim of direct physical correspondence to quantum entanglement or relativistic spacetime. Establishing whether analogous nonlocal decision corridors emerge in locally grown Ammann--Beenker tilings or three-dimensional icosahedral quasicrystals remains a clean open direction.
+
+\section*{Acknowledgements}
+The author warmly thanks GPT-6.2 Astra for designing and running the Walk~A dimensional-closure, two-pencil-circles, cookie-cutter screening, and distant-catchup experiments; Claude (Fable) for establishing the programme's epistemic standards and foundational accretion architecture; Gemini for narrative synthesis and framing; and Antigravity Neon for auditing the raw output datasets, generating the publication figures, and assembling the Overleaf manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{penrose1974}
+R.~Penrose,
+``The r\^ole of aesthetics in pure and applied mathematical research,''
+\textit{Bulletin of the Institute of Mathematics and its Applications} \textbf{10}, 266--271 (1974).
+
+\bibitem{debruijn1981}
+N.~G.~de~Bruijn,
+``Algebraic theory of Penrose's non-periodic tilings of the plane,''
+\textit{Indagationes Mathematicae} \textbf{84}, 39--66 (1981).
+
+\bibitem{socolar1990}
+J.~E.~S.~Socolar,
+``Weak matching rules for quasicrystals,''
+\textit{Communications in Mathematical Physics} \textbf{129}, 599--619 (1990).
+
+\bibitem{niedzwiecki_pencil_line}
+K.~T.~Niedzwiecki,
+``Moving the Pencil Line: Erasure Timing and Memory Compression in Aperiodic Surface Codes,''
+Zenodo, [VERIFY ZENODO DOI] (2026).
+
+\bibitem{niedzwiecki_space_clock}
+K.~T.~Niedzwiecki,
+``When Space Becomes a Clock: Finite-Speed Causality and Head-On Constraint Collisions in Growing Penrose Tilings,''
+Zenodo, [VERIFY ZENODO DOI] (2026).
+
+\end{thebibliography}
+
+\end{document}
